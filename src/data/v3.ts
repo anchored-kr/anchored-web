@@ -34,7 +34,6 @@ export const news = {
   viewAll: { ko: "VIEW ALL", en: "VIEW ALL", ja: "VIEW ALL" },
   items: [
     { date: "2026.10", tag: "NEW", title: { ko: "앵커드 홈페이지를 새롭게 열었습니다 — 로블록스 네이티브 프로덕션 컴퍼니로서의 앵커드를 소개합니다.", en: "Anchored relaunches its website — introducing Anchored as a Roblox-native production company.", ja: "Anchored のウェブサイトを刷新 — Roblox ネイティブなプロダクションカンパニーとしての Anchored を紹介します。" }, href: "#message" },
-    { date: "IN PRODUCTION", tag: "PRODUCTIONS", title: { ko: "GOKUI · Swarmrot · Telum — 앵커드 플릿 세 팀이 신작을 제작하고 있습니다.", en: "GOKUI · Swarmrot · Telum — three Anchored Fleet teams are in production.", ja: "GOKUI · Swarmrot · Telum — Anchored Fleet の3チームが新作を制作中です。" }, href: "#productions" },
     { date: "MONTHLY", tag: "DEMO DAY", title: { ko: "앵커드 길드 데모데이 — 매달 크리에이터들이 지금 만들고 있는 것을 발표합니다.", en: "Anchored Guild Demo Day — every month, creators present what they are building right now.", ja: "Anchored Guild Demo Day — 毎月、クリエイターがいまつくっているものを発表します。" }, href: "#guild" },
     { date: "LIVE", tag: "PRODUCTIONS", title: { ko: "Speed Obby — 출시 후 운영 중. 데이터 기반으로 난이도를 계속 다듬고 있습니다.", en: "Speed Obby — live and in operation, with data-driven difficulty tuning ongoing.", ja: "Speed Obby — リリース後も運営中。データに基づく難易度調整を続けています。" }, href: "#productions" },
   ],
@@ -98,7 +97,6 @@ export const productions = {
   title: "Productions",
   sub: { ko: "프로덕션", en: "", ja: "作品" },
   items: [
-    { name: "GOKUI", slug: "gokui", line: { ko: "ORIGINAL / CO-OP ACTION", en: "ORIGINAL / CO-OP ACTION", ja: "ORIGINAL / CO-OP ACTION" }, status: "2026 — IN PRODUCTION", team: byName("GOKUI") },
     { name: "SWARMROT", slug: "swarmrot", line: { ko: "MEME IP / STRATEGY PVP", en: "MEME IP / STRATEGY PVP", ja: "MEME IP / STRATEGY PVP" }, status: "2026 — IN PRODUCTION", team: byName("Swarmrot") },
     { name: "TELUM", slug: "telum", line: { ko: "ORIGINAL / PVP COMBAT", en: "ORIGINAL / PVP COMBAT", ja: "ORIGINAL / PVP COMBAT" }, status: "2026 — IN PRODUCTION", team: byName("Telum") },
     { name: "SPEED OBBY", slug: "speed-obby", line: { ko: "TIME ATTACK", en: "TIME ATTACK", ja: "TIME ATTACK" }, status: "LIVE", live: true, team: byName("Speed Obby") },

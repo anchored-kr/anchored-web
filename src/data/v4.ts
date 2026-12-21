@@ -50,7 +50,7 @@ export const statusText = {
 } as const;
 
 /* ── Productions (sidebar stack, /all, /projects/[slug]) ── */
-export type Glyph = "flag" | "horns" | "swarm" | "spear" | "spark" | "rings" | "anchor" | "stage" | "people" | "book" | "radar" | "shell";
+export type Glyph = "flag" | "horns" | "swarm" | "spear" | "flame" | "table" | "eye" | "bus" | "toast" | "spark" | "rings" | "anchor" | "stage" | "people" | "book" | "radar" | "shell";
 
 export interface Production {
   slug: string;
@@ -59,8 +59,67 @@ export interface Production {
   bg: string;
   fg: string;
   media?: { src: string; caption: string }[];
+  /** store icon (self-hosted under public/games) — shown instead of the glyph */
+  icon?: string;
+  /** "own" = IP Ventures, "partner" = IP Solutions; omitted when not public */
+  line?: "own" | "partner";
   app: DesktopApp;
 }
+
+const L = (ko: string, en: string, ja: string) => ({ ko, en, ja });
+const play = (placeId: number) => [{ label: L("로블록스에서 플레이", "Play on Roblox", "Roblox でプレイ"), href: `https://www.roblox.com/games/${placeId}` }];
+const game = (id: string, title: string, status: "live" | "in-progress" | "upcoming", tagline: ReturnType<typeof L>, summary: ReturnType<typeof L>, role: ReturnType<typeof L>[], bullets: ReturnType<typeof L>[], meta: { label: string; value: string }[], links?: { label: LText; href: string }[]): DesktopApp => ({
+  id, title, icon: "", kind: "project", accent: "#0072CE", group: "games", status, slug: id, tagline, summary, role, bullets, meta, links,
+});
+const own = L("IP 기획·세계관", "IP & world design", "IP 企画・世界観");
+const design = L("게임 기획", "Game design", "ゲーム企画");
+const dev = L("Luau 개발", "Luau development", "Luau 開発");
+const liveops = L("LiveOps", "LiveOps", "LiveOps");
+
+const bbq = game("korean-bbq-tycoon", "Korean BBQ Tycoon", "live",
+  L("한국 고깃집을 열고 키우는 타이쿤.", "Open and grow a Korean BBQ restaurant.", "韓国の焼肉店を開いて育てるタイクーン。"),
+  L("숯불 앞에서 고기를 굽고, 손님을 받고, 가게를 넓혀 가는 한국 고깃집 경영 타이쿤입니다. 한국 문화 게임 브랜드 Golmok Studio의 첫 게임으로 2026년 10월 출시했고, 시즌 이벤트와 업데이트로 계속 운영하고 있습니다.", "A Korean BBQ restaurant tycoon: grill over charcoal, serve customers and expand the shop. The first game from Golmok Studio, our Korean-culture game brand, launched in October 2026 and is run with seasonal events and updates.", "炭火で肉を焼き、お客さんを迎え、店を広げていく韓国焼肉店経営タイクーンです。韓国文化ゲームブランド Golmok Studio の第一作として 2026 年 10 月にリリースし、シーズンイベントとアップデートで運営を続けています。"),
+  [own, design, dev, liveops],
+  [L("한국 고깃집 경험을 타이쿤 루프로 설계", "Turned the Korean BBQ experience into a tycoon loop", "韓国焼肉店の体験をタイクーンのループに設計"),
+   L("시즌 이벤트와 정기 업데이트로 라이브 운영", "Live operations with seasonal events and regular updates", "シーズンイベントと定期アップデートでライブ運営"),
+   L("등장인물과 세계관, SNS·디스코드 커뮤니티로 IP를 키우는 중", "Growing the IP through characters, world-building and social & Discord communities", "キャラクターと世界観、SNS・Discord コミュニティで IP を育成中")],
+  [{ label: "Platform", value: "Roblox" }, { label: "Genre", value: "Tycoon" }, { label: "Launched", value: "2026.10" }, { label: "Studio", value: "Golmok Studio" }],
+  play(104292319496544));
+const tableFlip = game("table-flip", "+1 Table Flip", "live",
+  L("힘을 키워 밥상을 엎는 +1 시뮬레이터.", "Train up and flip the table — a +1 simulator.", "力をつけてちゃぶ台を返す +1 シミュレーター。"),
+  L("운동으로 힘을 키우고, 점점 더 큰 밥상을 엎어 가는 +1 인크리멘털 시뮬레이터입니다. 2026년 12월 출시했습니다.", "A +1 incremental simulator: build strength and flip ever-bigger tables. Launched December 2026.", "トレーニングで力をつけ、どんどん大きなちゃぶ台をひっくり返していく +1 インクリメンタルシミュレーターです。2026 年 12 月にリリースしました。"),
+  [own, design, dev, liveops],
+  [L("한 번에 이해되는 +1 성장 루프", "A +1 growth loop you get in one look", "ひと目でわかる +1 成長ループ"),
+   L("출시 후 데이터로 성장 곡선 조정", "Tuning the growth curve from post-launch data", "リリース後のデータで成長カーブを調整")],
+  [{ label: "Platform", value: "Roblox" }, { label: "Genre", value: "Incremental simulator" }, { label: "Launched", value: "2026.12" }],
+  play(120764030320899));
+const tca = game("tribe-conquers-all", "TRIBE CONQUERS ALL", "live",
+  L("동물 부족 무리를 키워 맞붙는 군중 PvP.", "Grow your animal tribe and clash — crowd PvP.", "動物の部族を増やしてぶつかり合う群衆 PvP。"),
+  L("동물 부족의 무리를 불려 다른 부족과 맞붙는 캐주얼 군중 PvP입니다. 2026년 4월 시작한 프로젝트를 11월 군중 게임으로 다시 만들어 재출시했습니다.", "A casual crowd PvP: grow your animal tribe and take on the others. Started in April 2026 and rebuilt as a crowd game for its November relaunch.", "動物の部族の群れを増やし、ほかの部族とぶつかるカジュアルな群衆 PvP です。2026 年 4 月に始めたプロジェクトを、11 月に群衆ゲームとして作り直して再リリースしました。"),
+  [own, design, dev, liveops],
+  [L("데이터를 보고 장르를 군중 캐주얼로 전환", "Pivoted to crowd casual based on the data", "データを見て群衆カジュアルへ転換"),
+   L("재출시 후 라이브 운영", "Live operations after the relaunch", "再リリース後のライブ運営")],
+  [{ label: "Platform", value: "Roblox" }, { label: "Genre", value: "Crowd PvP" }, { label: "Relaunched", value: "2026.11" }],
+  play(109544490891878));
+const anomaly = game("anomaly-survival", "Anomaly Survival", "live",
+  L("세계를 여행하며 이상현상과 싸우는 협동 서바이벌.", "Co-op survival: travel the world and fight anomalies.", "世界を旅して異常現象と戦う協力サバイバル。"),
+  L("1~4인이 함께 세계를 여행하며 이상현상과 싸우는 3D 협동 서바이벌입니다. 2026년 12월 베타로 출시했습니다.", "A 1–4 player 3D co-op survival game: travel the world together and fight anomalies. Launched in beta in December 2026.", "1〜4 人で世界を旅しながら異常現象と戦う 3D 協力サバイバルです。2026 年 12 月にベータ版をリリースしました。"),
+  [design, dev, liveops],
+  [L("1~4인 협동 서바이벌 설계", "Designed 1–4 player co-op survival", "1〜4 人協力サバイバルを設計"),
+   L("베타 운영과 업데이트", "Running the beta and updates", "ベータ運営とアップデート")],
+  [{ label: "Platform", value: "Roblox" }, { label: "Genre", value: "Co-op survival" }, { label: "Launched", value: "2026.12 (Beta)" }],
+  play(96981966439657));
+const bus = game("korean-bus-tycoon", "Korean Bus Terminal Tycoon", "upcoming",
+  L("버스 터미널과 노선을 키우는 한국 고속버스 타이쿤.", "Build a Korean express-bus terminal and its routes.", "バスターミナルと路線を育てる韓国高速バスタイクーン。"),
+  L("버스 터미널을 운영하며 노선을 늘려 가는 한국 고속버스 경영 타이쿤입니다. 출시를 준비하고 있습니다.", "A Korean express-bus tycoon: run the terminal and grow the routes. In preparation.", "バスターミナルを運営し、路線を増やしていく韓国高速バス経営タイクーンです。リリースを準備しています。"),
+  [own, design, dev], [L("한국 생활 문화를 타이쿤으로", "Korean everyday culture as a tycoon", "韓国の生活文化をタイクーンに")],
+  [{ label: "Platform", value: "Roblox" }, { label: "Genre", value: "Tycoon" }, { label: "Status", value: "Coming soon" }]);
+const toast = game("toast-shop", "Work at a Toast Shop", "upcoming",
+  L("토스트 가게에서 일하는 롤플레이.", "A roleplay about working at a toast shop.", "トースト屋さんで働くロールプレイ。"),
+  L("토스트 가게에서 손님을 맞고 일하는 롤플레이 게임입니다. 출시를 준비하고 있습니다.", "A roleplay game about serving customers at a toast shop. In preparation.", "トースト屋さんでお客さんを迎えて働くロールプレイゲームです。リリースを準備しています。"),
+  [own, design, dev], [L("가게 일 롤플레이 루프 설계", "Designing a shop-work roleplay loop", "お店で働くロールプレイのループを設計")],
+  [{ label: "Platform", value: "Roblox" }, { label: "Genre", value: "Roleplay" }, { label: "Status", value: "Coming soon" }]);
+
 
 const app = (id: string) => {
   const a = appById(id);
@@ -69,10 +128,14 @@ const app = (id: string) => {
 };
 
 export const productions: Production[] = [
-  { slug: "speed-obby", name: "Speed Obby", glyph: "flag", bg: "#FFD43B", fg: "#111111", app: app("speed-obby") },
-  { slug: "gokui", name: "GOKUI", glyph: "horns", bg: "#E5383B", fg: "#111111", app: app("gokui") },
-  { slug: "swarmrot", name: "Swarmrot", glyph: "swarm", bg: "#A3E635", fg: "#111111", app: app("swarmrot") },
-  { slug: "telum", name: "Telum", glyph: "spear", bg: "#2B2D42", fg: "#EDF2F4", app: app("telum") },
+  { slug: "korean-bbq-tycoon", name: "Korean BBQ Tycoon", glyph: "flame", bg: "#E8590C", fg: "#FFF4E6", line: "own", app: bbq },
+  { slug: "table-flip", name: "+1 Table Flip", glyph: "table", bg: "#FA5252", fg: "#111111", line: "own", icon: "/games/table-flip-icon.jpg", media: [{ src: "/games/table-flip.jpg", caption: "+1 Table Flip" }], app: tableFlip },
+  { slug: "tribe-conquers-all", name: "TRIBE CONQUERS ALL", glyph: "swarm", bg: "#F08C00", fg: "#111111", line: "own", icon: "/games/tca-icon.jpg", app: tca },
+  { slug: "anomaly-survival", name: "Anomaly Survival", glyph: "eye", bg: "#4DABF7", fg: "#111111", app: anomaly },
+  { slug: "korean-bus-tycoon", name: "Korean Bus Tycoon", glyph: "bus", bg: "#2F9E44", fg: "#FFFFFF", line: "own", app: bus },
+  { slug: "toast-shop", name: "Work at a Toast Shop", glyph: "toast", bg: "#FFD8A8", fg: "#7A4B12", line: "own", app: toast },
+  { slug: "speed-obby", name: "Speed Obby", glyph: "flag", bg: "#FFD43B", fg: "#111111", icon: "/games/speed-obby-icon.jpg", app: app("speed-obby") },
+  { slug: "telum", name: "Telum", glyph: "spear", bg: "#2B2D42", fg: "#EDF2F4", icon: "/games/telum-icon.jpg", app: app("telum") },
   { slug: "brand-campaigns", name: "Brand in Roblox", glyph: "spark", bg: "#FF6FB5", fg: "#111111", app: app("brand-campaigns") },
   { slug: "anchored-guild", name: "Anchored Guild", glyph: "anchor", bg: "#0072CE", fg: "#FFFFFF", media: [captures.hall, captures.hall2, captures.evergreen, captures.teamwork], app: app("anchored-guild") },
   { slug: "anchored-demo-day", name: "Demo Day", glyph: "stage", bg: "#7048E8", fg: "#FFFFFF", media: [captures.hall2], app: app("anchored-demo-day") },
@@ -239,10 +302,17 @@ export const feed: FeedItem[] = [
     href: "/about#how",
   },
   {
-    label: { ko: "제작 중", en: "In production", ja: "制作中" },
-    title: { ko: "앵커드가 책임지는 세 프로젝트가 제작 중입니다", en: "Three Anchored productions are underway", ja: "Anchored が責任を持つ3つのプロジェクトが制作中です" },
-    body: { ko: "GOKUI · Swarmrot · Telum. 프로젝트마다 맞는 팀을 꾸리고, 앵커드 프로듀서가 끝까지 붙습니다.", en: "GOKUI · Swarmrot · Telum — each with a team assembled for it and an Anchored producer through to the end.", ja: "GOKUI · Swarmrot · Telum。プロジェクトごとにチームを編成し、Anchored のプロデューサーが最後まで伴走します。" },
-    media: { kind: "icons", slugs: ["gokui", "swarmrot", "telum"] },
+    label: { ko: "운영 중", en: "Live now", ja: "運営中" },
+    title: { ko: "지금 로블록스에서 운영 중인 앵커드 게임", en: "Anchored games live on Roblox now", ja: "いま Roblox で運営中の Anchored のゲーム" },
+    body: { ko: "Korean BBQ Tycoon · +1 Table Flip · TRIBE CONQUERS ALL · Anomaly Survival. 출시로 끝내지 않고, 업데이트와 이벤트로 계속 키웁니다.", en: "Korean BBQ Tycoon · +1 Table Flip · TRIBE CONQUERS ALL · Anomaly Survival — not finished at launch, but grown with updates and events.", ja: "Korean BBQ Tycoon · +1 Table Flip · TRIBE CONQUERS ALL · Anomaly Survival。リリースで終わらせず、アップデートとイベントで育て続けます。" },
+    media: { kind: "icons", slugs: ["korean-bbq-tycoon", "table-flip", "tribe-conquers-all"] },
+    href: "/all",
+  },
+  {
+    label: { ko: "출시 준비 중", en: "Coming soon", ja: "リリース準備中" },
+    title: { ko: "다음 게임을 준비하고 있습니다", en: "Next up", ja: "次のゲームを準備しています" },
+    body: { ko: "한국 고속버스 타이쿤, 토스트 가게에서 일해요. 한국의 일상과 문화를 로블록스 게임으로 만듭니다.", en: "Korean Bus Terminal Tycoon and Work at a Toast Shop — Korean everyday life and culture, made into Roblox games.", ja: "韓国高速バスタイクーン、トースト屋さんで働こう。韓国の日常と文化を Roblox のゲームにします。" },
+    media: { kind: "icons", slugs: ["korean-bus-tycoon", "toast-shop"] },
     href: "/all",
   },
   {
@@ -260,11 +330,11 @@ export const feed: FeedItem[] = [
     href: "/about#how",
   },
   {
-    label: { ko: "운영 중", en: "Live", ja: "運営中" },
-    title: { ko: "Speed Obby — 출시 후가 본편입니다", en: "Speed Obby — launch is where the work starts", ja: "Speed Obby — ローンチ後が本番です" },
-    body: { ko: "기록으로 경쟁하는 타임어택 오비. 리텐션과 난이도를 데이터로 읽고, 이벤트와 시즌으로 계속 고칩니다.", en: "A record-chasing time-attack obby. We read retention and difficulty in the data and keep improving it with events and seasons.", ja: "記録で競うタイムアタックオビー。リテンションと難易度をデータで読み、イベントとシーズンで改善を続けています。" },
-    media: { kind: "poster", slug: "speed-obby" },
-    href: "/projects/speed-obby",
+    label: "IP Ventures",
+    title: { ko: "Korean BBQ Tycoon — 게임에서 시작해 IP로", en: "Korean BBQ Tycoon — from a game to an IP", ja: "Korean BBQ Tycoon — ゲームから IP へ" },
+    body: { ko: "한국 문화 게임 브랜드 Golmok Studio의 첫 게임. 누적 방문 46만 회를 넘겼고, 등장인물과 세계관, 커뮤니티로 IP를 키우고 있습니다.", en: "The first game from Golmok Studio, our Korean-culture game brand. Past 460,000 visits, and growing as an IP through characters, world-building and community.", ja: "韓国文化ゲームブランド Golmok Studio の第一作。累計訪問 46 万回を超え、キャラクターと世界観、コミュニティで IP を育てています。" },
+    media: { kind: "poster", slug: "korean-bbq-tycoon" },
+    href: "/projects/korean-bbq-tycoon",
   },
   {
     label: strategy.optionsLabel,
@@ -383,7 +453,7 @@ export const about4 = {
   figuresLabel: { ko: "우리가 쌓아온 것", en: "What we've built", ja: "積み上げてきたもの" },
   figures: [
     { value: "723", name: "Guild Creators", sub: { ko: "함께 교류하는 크리에이터", en: "creators we know and work with", ja: "交流しているクリエイター" } },
-    { value: "4", name: "Projects", sub: { ko: "운영 및 제작 중인 앵커드 프로젝트", en: "Anchored projects live or in production", ja: "運営中・制作中の Anchored プロジェクト" } },
+    { value: "4", name: "Live games", sub: { ko: "지금 운영 중인 앵커드 게임", en: "Anchored games live now", ja: "いま運営中の Anchored のゲーム" } },
     { value: { ko: "매월", en: "Monthly", ja: "毎月" }, name: "Demo Day", sub: { ko: "작품과 피드백이 만나는 자리", en: "where work meets feedback", ja: "作品とフィードバックが出会う場" } },
     { value: "End-to-end", name: "Production", sub: { ko: "기획부터 출시와 운영까지", en: "from concept to launch and LiveOps", ja: "企画からローンチ、運営まで" } },
   ] as { value: LText; name: string; sub: LText }[],
@@ -463,5 +533,40 @@ export const about4 = {
     { label: { ko: "크리에이터", en: "Creators", ja: "クリエイター" }, value: "Anchored Guild (Discord)", href: "https://discord.gg/anchored" },
     { label: { ko: "소셜", en: "Social", ja: "ソーシャル" }, value: "X / GitHub", links: [{ label: "X", href: "https://x.com/anchored_kr" }, { label: "GitHub", href: "https://github.com/anchored-kr" }] },
     { label: { ko: "위치", en: "Location", ja: "所在地" }, value: { ko: "서울", en: "Seoul, Korea", ja: "ソウル" } },
+  ],
+};
+
+/* ── Business model (2026-12-21): "IP is King" — IP Ventures (own IP) + IP Solutions (partner IP) ── */
+export const ipModel = {
+  eyebrow: "ANCHORED",
+  title: "IP is King",
+  lead: {
+    ko: "앵커드는 로블록스에서 IP를 만들고, 키우고, 확장합니다. 자체 IP를 소유해 키우는 사업과, 외부 IP를 로블록스로 가져오는 사업이 서로를 받칩니다.",
+    en: "Anchored creates, grows and extends IP on Roblox. Owning and growing our own IP, and bringing partners' IP to Roblox, support each other.",
+    ja: "Anchored は Roblox で IP をつくり、育て、広げます。自社 IP を所有して育てる事業と、外部 IP を Roblox に持ち込む事業が互いを支えます。",
+  },
+  cards: [
+    {
+      icon: "gem" as const,
+      name: "IP Ventures",
+      sub: { ko: "자체 IP 사업", en: "Our own IP", ja: "自社 IP 事業" },
+      items: [
+        { ko: "신규 IP 발굴", en: "Discovering new IP", ja: "新規 IP の発掘" },
+        { ko: "게임 및 콘텐츠 제작", en: "Making games & content", ja: "ゲーム・コンテンツ制作" },
+        { ko: "팬덤 형성", en: "Building fandoms", ja: "ファンダムの形成" },
+        { ko: "IP 소유 및 확장", en: "Owning & extending IP", ja: "IP の所有と拡張" },
+      ] as LText[],
+    },
+    {
+      icon: "handshake" as const,
+      name: "IP Solutions",
+      sub: { ko: "외부 IP 사업", en: "Partner IP", ja: "外部 IP 事業" },
+      items: [
+        { ko: "외부 IP의 게임화", en: "Turning partner IP into games", ja: "外部 IP のゲーム化" },
+        { ko: "디지털 굿즈 제작", en: "Digital goods", ja: "デジタルグッズ制作" },
+        { ko: "퍼블리싱 및 LiveOps", en: "Publishing & LiveOps", ja: "パブリッシングと LiveOps" },
+        { ko: "현금흐름 확보", en: "Sustainable cash flow", ja: "キャッシュフローの確保" },
+      ] as LText[],
+    },
   ],
 };

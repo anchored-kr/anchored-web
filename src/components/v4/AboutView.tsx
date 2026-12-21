@@ -7,6 +7,7 @@ import { t } from "@/data/i18n";
 import { about4, aboutPhotos, captures, statusText, type Photo } from "@/data/v4";
 import { HeroReel } from "./HomeView";
 import { Pill } from "./controls";
+import { IpModel } from "./IpModel";
 
 /* ── building blocks ── */
 
@@ -40,9 +41,6 @@ const ExtLink = ({ href, children }: { href: string; children: ReactNode }) =>
     </a>
   );
 
-function Tag({ children }: { children: ReactNode }) {
-  return <span className="inline-flex h-7 items-center rounded-full bg-v-pill px-2.5 text-[12.5px] text-v-fg">{children}</span>;
-}
 
 function PhotoTile({ p, className = "aspect-[16/10]" }: { p: Photo; className?: string }) {
   return (
@@ -99,25 +97,8 @@ export function AboutView() {
         </Card>
       </div>
 
-      {/* 02 · What we make */}
-      <section className="rounded-[8px] bg-v-card p-4 pb-5 md:p-6">
-        <Head n={2} label={t(about4.makeLabel, lang)} title={t(about4.makeTitle, lang)} />
-        <div className="mt-6 grid gap-6 md:grid-cols-3 md:gap-5">
-          {about4.services.map((s, i) => (
-            <div key={s.title} className="border-t border-v-line pt-4">
-              <p className="tabular-nums text-v-fg2">{String(i + 1).padStart(2, "0")}</p>
-              <h3 className="mt-2 text-[22px] leading-[1.15] tracking-[-0.01em] text-v-fg">{s.title}</h3>
-              <p className="mt-2 text-v-fg">{t(s.line, lang)}</p>
-              <p className="mt-2 leading-[1.5] text-v-fg2">{t(s.desc, lang)}</p>
-              <div className="mt-4 flex flex-wrap gap-1.5">
-                {s.tags.map((tg) => (
-                  <Tag key={t(tg, "en")}>{t(tg, lang)}</Tag>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+      {/* 02 · Business — IP is King (IP Ventures / IP Solutions) */}
+      <IpModel id="ip" />
 
       {/* 03 · Our community */}
       <section id="community" className="scroll-mt-4 rounded-[8px] bg-v-card p-4 pb-5 md:p-6">

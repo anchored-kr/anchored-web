@@ -537,7 +537,7 @@ export const apps: DesktopApp[] = [
   aboutApp,
   servicesApp,
   contactApp,
-  ...projectApps,
+  ...projectApps.filter((a) => a.id !== "gokui"), // GOKUI is not public (2026-12-21)
   ...otherProjectApps,
   ...eventApps,
 ];
@@ -555,7 +555,7 @@ export interface DeskFolder {
 }
 
 export const folders: DeskFolder[] = [
-  { id: "folder-games", title: "Games", icon: "🕹️", accent: "#0072CE", children: ["speed-obby", "swarmrot", "gokui", "telum"] },
+  { id: "folder-games", title: "Games", icon: "🕹️", accent: "#0072CE", children: ["speed-obby", "swarmrot", "telum"] },
   { id: "folder-workshop", title: "Workshop", icon: "🧰", accent: "#d98324", children: ["anchored-school", "creator-growth-index"] },
   { id: "folder-event", title: "Event", icon: "🎪", accent: "#6d4ad0", children: ["anchored-demo-day", "dev-meetup"] },
   { id: "folder-community", title: "Community", icon: "👥", accent: "#1f9e5a", children: ["anchored-guild", "shell-economy"] },
