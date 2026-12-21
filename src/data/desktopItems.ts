@@ -101,7 +101,7 @@ export const projectApps: DesktopApp[] = [
     group: "games",
     status: "live",
     slug: "speed-obby",
-    // roblox: { placeId: <Speed Obby의 Roblox placeId> }, ← 게임 링크 확보 시 채우면 라이브 통계 창 활성화
+    roblox: { placeId: 109166220310126 },
     tagline: {
       ko: "기록으로 경쟁하는 라이브 타임어택 오비.",
       en: "A live time-attack obby, tuned by data.",

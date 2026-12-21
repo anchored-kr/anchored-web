@@ -128,14 +128,19 @@ const app = (id: string) => {
 };
 
 export const productions: Production[] = [
-  { slug: "korean-bbq-tycoon", name: "Korean BBQ Tycoon", glyph: "flame", bg: "#E8590C", fg: "#FFF4E6", line: "own", app: bbq },
+  { slug: "korean-bbq-tycoon", name: "Korean BBQ Tycoon", glyph: "flame", bg: "#E8590C", fg: "#FFF4E6", line: "own", icon: "/games/korean-bbq-tycoon-icon.jpg", media: [
+    { src: "/games/korean-bbq-tycoon-1.jpg", caption: "Korean BBQ Tycoon" },
+    { src: "/games/korean-bbq-tycoon-2.jpg", caption: "Korean BBQ Tycoon" },
+    { src: "/games/korean-bbq-tycoon-3.jpg", caption: "Korean BBQ Tycoon" },
+    { src: "/games/korean-bbq-tycoon-4.jpg", caption: "Korean BBQ Tycoon" },
+  ], app: bbq },
   { slug: "table-flip", name: "+1 Table Flip", glyph: "table", bg: "#FA5252", fg: "#111111", line: "own", icon: "/games/table-flip-icon.jpg", media: [{ src: "/games/table-flip.jpg", caption: "+1 Table Flip" }], app: tableFlip },
   { slug: "tribe-conquers-all", name: "TRIBE CONQUERS ALL", glyph: "swarm", bg: "#F08C00", fg: "#111111", line: "own", icon: "/games/tca-icon.jpg", app: tca },
   { slug: "anomaly-survival", name: "Anomaly Survival", glyph: "eye", bg: "#4DABF7", fg: "#111111", app: anomaly },
   { slug: "korean-bus-tycoon", name: "Korean Bus Tycoon", glyph: "bus", bg: "#2F9E44", fg: "#FFFFFF", line: "own", app: bus },
   { slug: "toast-shop", name: "Work at a Toast Shop", glyph: "toast", bg: "#FFD8A8", fg: "#7A4B12", line: "own", app: toast },
-  { slug: "speed-obby", name: "Speed Obby", glyph: "flag", bg: "#FFD43B", fg: "#111111", icon: "/games/speed-obby-icon.jpg", app: app("speed-obby") },
-  { slug: "telum", name: "Telum", glyph: "spear", bg: "#2B2D42", fg: "#EDF2F4", icon: "/games/telum-icon.jpg", app: app("telum") },
+  { slug: "speed-obby", name: "Speed Obby", glyph: "flag", bg: "#FFD43B", fg: "#111111", icon: "/games/speed-obby-icon.jpg", media: [1, 2, 3].map((n) => ({ src: `/games/speed-obby-${n}.jpg`, caption: "Speed Obby" })), app: { ...app("speed-obby"), links: play(109166220310126) } },
+  { slug: "telum", name: "Telum", glyph: "spear", bg: "#2B2D42", fg: "#EDF2F4", icon: "/games/telum-icon.jpg", media: [1, 2, 3].map((n) => ({ src: `/games/telum-${n}.jpg`, caption: "TELUM" })), app: { ...app("telum"), status: "live", links: play(80830490975593), meta: [{ label: "Platform", value: "Roblox" }, { label: "Genre", value: "PvP Combat" }, { label: "Role", value: "Production partner" }] } },
   { slug: "brand-campaigns", name: "Brand in Roblox", glyph: "spark", bg: "#FF6FB5", fg: "#111111", app: app("brand-campaigns") },
   { slug: "anchored-guild", name: "Anchored Guild", glyph: "anchor", bg: "#0072CE", fg: "#FFFFFF", media: [captures.hall, captures.hall2, captures.evergreen, captures.teamwork], app: app("anchored-guild") },
   { slug: "anchored-demo-day", name: "Demo Day", glyph: "stage", bg: "#7048E8", fg: "#FFFFFF", media: [captures.hall2], app: app("anchored-demo-day") },
@@ -333,7 +338,7 @@ export const feed: FeedItem[] = [
     label: "IP Ventures",
     title: { ko: "Korean BBQ Tycoon — 게임에서 시작해 IP로", en: "Korean BBQ Tycoon — from a game to an IP", ja: "Korean BBQ Tycoon — ゲームから IP へ" },
     body: { ko: "한국 문화 게임 브랜드 Golmok Studio의 첫 게임. 누적 방문 46만 회를 넘겼고, 등장인물과 세계관, 커뮤니티로 IP를 키우고 있습니다.", en: "The first game from Golmok Studio, our Korean-culture game brand. Past 460,000 visits, and growing as an IP through characters, world-building and community.", ja: "韓国文化ゲームブランド Golmok Studio の第一作。累計訪問 46 万回を超え、キャラクターと世界観、コミュニティで IP を育てています。" },
-    media: { kind: "poster", slug: "korean-bbq-tycoon" },
+    media: { kind: "image", src: "/games/korean-bbq-tycoon-2.jpg", caption: "Korean BBQ Tycoon" },
     href: "/projects/korean-bbq-tycoon",
   },
   {
