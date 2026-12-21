@@ -114,7 +114,6 @@ export const fleet = {
   teams: [
     { name: "Speed Obby", slug: "speed-obby", creators: 4, base: "KR", genre: { ko: "타임어택 오비", en: "Time-attack obby", ja: "タイムアタックオビー" }, status: "LIVE", strengths: [{ ko: "라이브옵스", en: "LiveOps", ja: "ライブオプス" }, { ko: "데이터 기반 난이도 튜닝", en: "Data-driven difficulty tuning", ja: "データ駆動の難易度調整" }], experience: { ko: "출시 · 운영 중", en: "Shipped · in operation", ja: "リリース済み・運営中" } },
     { name: "Swarmrot", slug: "swarmrot", creators: 5, base: "KR", genre: { ko: "전략 PvP", en: "Strategy PvP", ja: "戦略 PvP" }, status: "IN DEV", strengths: [{ ko: "인터넷 밈 IP", en: "Internet-meme IP", ja: "ネットミーム IP" }, { ko: "대규모 전투 설계", en: "Large-scale combat design", ja: "大規模戦闘の設計" }], experience: { ko: "개발 중", en: "In development", ja: "開発中" } },
-    { name: "GOKUI", slug: "gokui", creators: 4, base: "KR", genre: { ko: "협동 액션", en: "Co-op action", ja: "協力アクション" }, status: "IN DEV", strengths: [{ ko: "오리지널 세계관·캐릭터", en: "Original world & characters", ja: "オリジナル世界観・キャラクター" }, { ko: "협동 전투", en: "Co-op combat", ja: "協力戦闘" }], experience: { ko: "개발 중", en: "In development", ja: "開発中" } },
     { name: "Telum", slug: "telum", creators: 3, base: "KR", genre: { ko: "PvP 전투", en: "PvP combat", ja: "PvP 戦闘" }, status: "IN DEV", strengths: [{ ko: "무기·지형 전투", en: "Weapon & terrain combat", ja: "武器・地形戦闘" }, { ko: "밸런싱", en: "Balancing", ja: "バランス調整" }], experience: { ko: "개발 중", en: "In development", ja: "開発中" } },
   ] as FleetTeam[],
   pending: { ko: "캡처 준비 중", en: "Capture pending", ja: "キャプチャ準備中" },

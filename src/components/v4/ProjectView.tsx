@@ -60,7 +60,16 @@ export function ProjectView({ slug }: { slug: string }) {
               <img src={m.src} alt={m.caption} loading="lazy" className="aspect-[4/3] w-full object-cover" />
               <figcaption className="absolute bottom-3 left-3 rounded-full bg-black/55 px-3 py-1.5 text-[12px] text-white backdrop-blur-md">{m.caption}</figcaption>
             </figure>
-          ))
+          )).concat(
+            p.media.length === 3
+              ? [
+                  <div key="tagline" className="flex aspect-[4/3] flex-col justify-between rounded-[8px] bg-v-card p-5 md:p-7">
+                    <span className="text-v-fg2">{p.name}</span>
+                    <p className="text-[clamp(24px,2.6vw,38px)] leading-[1.15] tracking-[-0.01em] text-v-fg">{t(a.tagline ?? "", lang)}</p>
+                  </div>,
+                ]
+              : [],
+          )
         ) : (
           <>
             <div className="grid aspect-[4/3] place-items-center rounded-[8px] bg-v-card">

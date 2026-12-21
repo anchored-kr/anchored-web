@@ -101,7 +101,7 @@ export const projectApps: DesktopApp[] = [
     group: "games",
     status: "live",
     slug: "speed-obby",
-    // roblox: { placeId: <Speed Obby의 Roblox placeId> }, ← 게임 링크 확보 시 채우면 라이브 통계 창 활성화
+    roblox: { placeId: 109166220310126 },
     tagline: {
       ko: "기록으로 경쟁하는 라이브 타임어택 오비.",
       en: "A live time-attack obby, tuned by data.",
@@ -537,7 +537,7 @@ export const apps: DesktopApp[] = [
   aboutApp,
   servicesApp,
   contactApp,
-  ...projectApps,
+  ...projectApps.filter((a) => a.id !== "gokui"), // GOKUI is not public (2026-12-21)
   ...otherProjectApps,
   ...eventApps,
 ];
@@ -555,7 +555,7 @@ export interface DeskFolder {
 }
 
 export const folders: DeskFolder[] = [
-  { id: "folder-games", title: "Games", icon: "🕹️", accent: "#0072CE", children: ["speed-obby", "swarmrot", "gokui", "telum"] },
+  { id: "folder-games", title: "Games", icon: "🕹️", accent: "#0072CE", children: ["speed-obby", "swarmrot", "telum"] },
   { id: "folder-workshop", title: "Workshop", icon: "🧰", accent: "#d98324", children: ["anchored-school", "creator-growth-index"] },
   { id: "folder-event", title: "Event", icon: "🎪", accent: "#6d4ad0", children: ["anchored-demo-day", "dev-meetup"] },
   { id: "folder-community", title: "Community", icon: "👥", accent: "#1f9e5a", children: ["anchored-guild", "shell-economy"] },

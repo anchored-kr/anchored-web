@@ -6,6 +6,7 @@ import { useLang } from "@/components/os/LangContext";
 import { t, type Lang } from "@/data/i18n";
 import { feed, heroSlides, productionBySlug, ui4, type FeedItem, type FeedMedia } from "@/data/v4";
 import { AppIcon, BrandPoster, Poster } from "./icons";
+import { IpModel } from "./IpModel";
 import { Checklist, LifecycleChain, Options, OrgDiagram, RecordSteps, Shift, SloganPoster } from "./widgets";
 
 /* ── hero: crossfading guild captures in one big media card ── */
@@ -145,6 +146,7 @@ export function HomeView() {
   return (
     <>
       <HeroReel />
+      <div className="mt-2"><IpModel id="ip" /></div>
       <section id="updates" className="mt-2" aria-label="Studio updates">
         <Masonry items={feed} weight={feedWeight} keyOf={(f, i) => `${i}-${typeof f.title === "string" ? f.title : f.title.en}`} render={(f) => <FeedCard item={f} />} />
       </section>

@@ -40,6 +40,49 @@ export function Glyph({ name, color, bg }: { name: GlyphName; color: string; bg:
           ))}
         </g>
       );
+    case "flame":
+      return (
+        <g>
+          <path fill={color} d="M24 5c2 7 9 10 9 19a9 9 0 0 1-18 0c0-5 3-7 4-11 2 3 3 5 5 5-1-5-1-9 0-13z" />
+          <g stroke={color} strokeWidth="2.6" strokeLinecap="round">
+            <line x1="9" y1="38" x2="39" y2="38" />
+            <line x1="11" y1="43" x2="37" y2="43" />
+          </g>
+        </g>
+      );
+    case "table":
+      return (
+        <g fill={color}>
+          <ellipse cx="24" cy="22" rx="18" ry="6" />
+          <rect x="11" y="25" width="3" height="15" rx="1.5" transform="rotate(12 12 32)" />
+          <rect x="34" y="25" width="3" height="15" rx="1.5" transform="rotate(-12 36 32)" />
+          <circle cx="18" cy="12" r="3" /><circle cx="28" cy="9" r="2.4" /><circle cx="33" cy="14" r="2" />
+        </g>
+      );
+    case "eye":
+      return (
+        <g>
+          <path fill={color} d="M4 24c5-9 12-13 20-13s15 4 20 13c-5 9-12 13-20 13S9 33 4 24z" />
+          <circle cx="24" cy="24" r="7" fill={bg} />
+          <circle cx="24" cy="24" r="3.4" fill={color} />
+        </g>
+      );
+    case "bus":
+      return (
+        <g>
+          <rect x="8" y="8" width="32" height="28" rx="5" fill={color} />
+          <rect x="12" y="12" width="24" height="11" rx="2" fill={bg} />
+          <circle cx="15" cy="30" r="2" fill={bg} /><circle cx="33" cy="30" r="2" fill={bg} />
+          <rect x="11" y="36" width="6" height="5" rx="1.5" fill={color} /><rect x="31" y="36" width="6" height="5" rx="1.5" fill={color} />
+        </g>
+      );
+    case "toast":
+      return (
+        <g>
+          <path fill={color} d="M10 18a8 8 0 0 1 6-11h16a8 8 0 0 1 6 11v20a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2z" />
+          <path fill={bg} d="M15 19a4 4 0 0 1 3-6h12a4 4 0 0 1 3 6v16H15z" />
+        </g>
+      );
     case "spear":
       return (
         <g>
@@ -132,9 +175,14 @@ export function AppIcon({ p, className = "h-[65px] w-[65px]", radius = 10 }: { p
       style={{ background: p.bg, borderRadius: radius, boxShadow: `inset 0 0 0 1px ${isLight(p.bg) ? "rgba(0,0,0,0.06)" : "rgba(255,255,255,0.08)"}` }}
       aria-hidden="true"
     >
-      <svg viewBox="0 0 48 48" className="h-[64%] w-[64%]">
-        <Glyph name={p.glyph} color={p.fg} bg={p.bg} />
-      </svg>
+      {p.icon ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={p.icon} alt="" className="h-full w-full object-cover" />
+      ) : (
+        <svg viewBox="0 0 48 48" className="h-[64%] w-[64%]">
+          <Glyph name={p.glyph} color={p.fg} bg={p.bg} />
+        </svg>
+      )}
     </span>
   );
 }
