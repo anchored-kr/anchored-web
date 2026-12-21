@@ -67,22 +67,6 @@ export function Glyph({ name, color, bg }: { name: GlyphName; color: string; bg:
           <circle cx="24" cy="24" r="3.4" fill={color} />
         </g>
       );
-    case "bus":
-      return (
-        <g>
-          <rect x="8" y="8" width="32" height="28" rx="5" fill={color} />
-          <rect x="12" y="12" width="24" height="11" rx="2" fill={bg} />
-          <circle cx="15" cy="30" r="2" fill={bg} /><circle cx="33" cy="30" r="2" fill={bg} />
-          <rect x="11" y="36" width="6" height="5" rx="1.5" fill={color} /><rect x="31" y="36" width="6" height="5" rx="1.5" fill={color} />
-        </g>
-      );
-    case "toast":
-      return (
-        <g>
-          <path fill={color} d="M10 18a8 8 0 0 1 6-11h16a8 8 0 0 1 6 11v20a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2z" />
-          <path fill={bg} d="M15 19a4 4 0 0 1 3-6h12a4 4 0 0 1 3 6v16H15z" />
-        </g>
-      );
     case "spear":
       return (
         <g>

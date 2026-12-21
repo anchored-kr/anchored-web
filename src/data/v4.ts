@@ -50,7 +50,7 @@ export const statusText = {
 } as const;
 
 /* ── Productions (sidebar stack, /all, /projects/[slug]) ── */
-export type Glyph = "flag" | "horns" | "swarm" | "spear" | "flame" | "table" | "eye" | "bus" | "toast" | "spark" | "rings" | "anchor" | "stage" | "people" | "book" | "radar" | "shell";
+export type Glyph = "flag" | "horns" | "swarm" | "spear" | "flame" | "table" | "eye" | "spark" | "rings" | "anchor" | "stage" | "people" | "book" | "radar" | "shell";
 
 export interface Production {
   slug: string;
@@ -109,17 +109,6 @@ const anomaly = game("anomaly-survival", "Anomaly Survival", "live",
    L("베타 운영과 업데이트", "Running the beta and updates", "ベータ運営とアップデート")],
   [{ label: "Platform", value: "Roblox" }, { label: "Genre", value: "Co-op survival" }, { label: "Launched", value: "2026.12 (Beta)" }],
   play(96981966439657));
-const bus = game("korean-bus-tycoon", "Korean Bus Terminal Tycoon", "upcoming",
-  L("버스 터미널과 노선을 키우는 한국 고속버스 타이쿤.", "Build a Korean express-bus terminal and its routes.", "バスターミナルと路線を育てる韓国高速バスタイクーン。"),
-  L("버스 터미널을 운영하며 노선을 늘려 가는 한국 고속버스 경영 타이쿤입니다. 출시를 준비하고 있습니다.", "A Korean express-bus tycoon: run the terminal and grow the routes. In preparation.", "バスターミナルを運営し、路線を増やしていく韓国高速バス経営タイクーンです。リリースを準備しています。"),
-  [own, design, dev], [L("한국 생활 문화를 타이쿤으로", "Korean everyday culture as a tycoon", "韓国の生活文化をタイクーンに")],
-  [{ label: "Platform", value: "Roblox" }, { label: "Genre", value: "Tycoon" }, { label: "Status", value: "Coming soon" }]);
-const toast = game("toast-shop", "Work at a Toast Shop", "upcoming",
-  L("토스트 가게에서 일하는 롤플레이.", "A roleplay about working at a toast shop.", "トースト屋さんで働くロールプレイ。"),
-  L("토스트 가게에서 손님을 맞고 일하는 롤플레이 게임입니다. 출시를 준비하고 있습니다.", "A roleplay game about serving customers at a toast shop. In preparation.", "トースト屋さんでお客さんを迎えて働くロールプレイゲームです。リリースを準備しています。"),
-  [own, design, dev], [L("가게 일 롤플레이 루프 설계", "Designing a shop-work roleplay loop", "お店で働くロールプレイのループを設計")],
-  [{ label: "Platform", value: "Roblox" }, { label: "Genre", value: "Roleplay" }, { label: "Status", value: "Coming soon" }]);
-
 
 const app = (id: string) => {
   const a = appById(id);
@@ -135,10 +124,8 @@ export const productions: Production[] = [
     { src: "/games/korean-bbq-tycoon-4.jpg", caption: "Korean BBQ Tycoon" },
   ], app: bbq },
   { slug: "table-flip", name: "+1 Table Flip", glyph: "table", bg: "#FA5252", fg: "#111111", line: "own", icon: "/games/table-flip-icon.jpg", media: [{ src: "/games/table-flip.jpg", caption: "+1 Table Flip" }], app: tableFlip },
-  { slug: "tribe-conquers-all", name: "TRIBE CONQUERS ALL", glyph: "swarm", bg: "#F08C00", fg: "#111111", line: "own", icon: "/games/tca-icon.jpg", app: tca },
-  { slug: "anomaly-survival", name: "Anomaly Survival", glyph: "eye", bg: "#4DABF7", fg: "#111111", app: anomaly },
-  { slug: "korean-bus-tycoon", name: "Korean Bus Tycoon", glyph: "bus", bg: "#2F9E44", fg: "#FFFFFF", line: "own", app: bus },
-  { slug: "toast-shop", name: "Work at a Toast Shop", glyph: "toast", bg: "#FFD8A8", fg: "#7A4B12", line: "own", app: toast },
+  { slug: "tribe-conquers-all", name: "TRIBE CONQUERS ALL", glyph: "swarm", bg: "#F08C00", fg: "#111111", line: "own", icon: "/games/tca-icon.jpg", media: [1, 2, 3].map((n) => ({ src: `/games/tca-${n}.jpg`, caption: "TRIBE CONQUERS ALL" })), app: tca },
+  { slug: "anomaly-survival", name: "Anomaly Survival", glyph: "eye", bg: "#4DABF7", fg: "#111111", icon: "/games/anomaly-icon.jpg", media: [1, 2, 3].map((n) => ({ src: `/games/anomaly-${n}.jpg`, caption: "Anomaly Survival" })), app: anomaly },
   { slug: "speed-obby", name: "Speed Obby", glyph: "flag", bg: "#FFD43B", fg: "#111111", icon: "/games/speed-obby-icon.jpg", media: [1, 2, 3].map((n) => ({ src: `/games/speed-obby-${n}.jpg`, caption: "Speed Obby" })), app: { ...app("speed-obby"), links: play(109166220310126) } },
   { slug: "telum", name: "Telum", glyph: "spear", bg: "#2B2D42", fg: "#EDF2F4", icon: "/games/telum-icon.jpg", media: [1, 2, 3].map((n) => ({ src: `/games/telum-${n}.jpg`, caption: "TELUM" })), app: { ...app("telum"), status: "live", links: play(80830490975593), meta: [{ label: "Platform", value: "Roblox" }, { label: "Genre", value: "PvP Combat" }, { label: "Role", value: "Production partner" }] } },
   { slug: "brand-campaigns", name: "Brand in Roblox", glyph: "spark", bg: "#FF6FB5", fg: "#111111", app: app("brand-campaigns") },
@@ -311,13 +298,6 @@ export const feed: FeedItem[] = [
     title: { ko: "지금 로블록스에서 운영 중인 앵커드 게임", en: "Anchored games live on Roblox now", ja: "いま Roblox で運営中の Anchored のゲーム" },
     body: { ko: "Korean BBQ Tycoon · +1 Table Flip · TRIBE CONQUERS ALL · Anomaly Survival. 출시로 끝내지 않고, 업데이트와 이벤트로 계속 키웁니다.", en: "Korean BBQ Tycoon · +1 Table Flip · TRIBE CONQUERS ALL · Anomaly Survival — not finished at launch, but grown with updates and events.", ja: "Korean BBQ Tycoon · +1 Table Flip · TRIBE CONQUERS ALL · Anomaly Survival。リリースで終わらせず、アップデートとイベントで育て続けます。" },
     media: { kind: "icons", slugs: ["korean-bbq-tycoon", "table-flip", "tribe-conquers-all"] },
-    href: "/all",
-  },
-  {
-    label: { ko: "출시 준비 중", en: "Coming soon", ja: "リリース準備中" },
-    title: { ko: "다음 게임을 준비하고 있습니다", en: "Next up", ja: "次のゲームを準備しています" },
-    body: { ko: "한국 고속버스 타이쿤, 토스트 가게에서 일해요. 한국의 일상과 문화를 로블록스 게임으로 만듭니다.", en: "Korean Bus Terminal Tycoon and Work at a Toast Shop — Korean everyday life and culture, made into Roblox games.", ja: "韓国高速バスタイクーン、トースト屋さんで働こう。韓国の日常と文化を Roblox のゲームにします。" },
-    media: { kind: "icons", slugs: ["korean-bus-tycoon", "toast-shop"] },
     href: "/all",
   },
   {
