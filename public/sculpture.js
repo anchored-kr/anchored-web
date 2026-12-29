@@ -156,13 +156,49 @@
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  let swing=0,speed=0,follow=0;
  let tx=0,ty=0,x=0,y=0,t=0,prev=0,frame=0,visible=true;
+ const sensor=window.DeviceOrientationEvent;
+ let neutral=null,usingTilt=false;
+ function resetTilt(){neutral=null;usingTilt=false;tx=ty=0}
+ function orient({beta,gamma}){
+  if(reduce.matches||document.hidden||!visible||!Number.isFinite(beta)||!Number.isFinite(gamma))return;
+  // Project gravity into screen coordinates, avoiding angle jumps near portrait vertical.
+  const rad=Math.PI/180,b=beta*rad,g=gamma*rad;
+  const a=(screen.orientation?.angle??window.orientation??0)*rad;
+  const right=Math.sin(g)*Math.cos(b),down=Math.sin(b);
+  const horizontal=right*Math.cos(a)+down*Math.sin(a);
+  const pitch=Math.atan2(down*Math.cos(a)-right*Math.sin(a),Math.cos(g)*Math.cos(b));
+  if(!neutral||neutral.a!==a)neutral={horizontal,pitch,a};
+  usingTilt=true;
+  const soft=v=>Math.sign(v)*Math.max(0,Math.abs(v)-.018);
+  tx=-.34*Math.tanh(soft(horizontal-neutral.horizontal)*2.5);
+  ty=.24*Math.tanh(soft(Math.sin(pitch-neutral.pitch))*2);
+ }
+ if(sensor&&isSecureContext&&navigator.maxTouchPoints>0){
+  const listen=()=>window.addEventListener('deviceorientation',orient);
+  if(typeof sensor.requestPermission==='function'){
+   const button=document.createElement('button');
+   button.type='button';
+   button.textContent=({ko:'기울기 효과 켜기',ja:'傾き効果をオン'})[document.documentElement.lang]||'Enable tilt';
+   button.style.cssText='position:absolute;bottom:0;right:0;z-index:2;padding:9px 14px;border-radius:24px;border:1px solid #ffffff40;background:#081329cc;color:white;font-size:13px';
+   button.hidden=reduce.matches;
+   reduce.addEventListener('change',()=>button.hidden=reduce.matches);
+   button.onclick=async()=>{
+    try{if(await sensor.requestPermission()==='granted')listen()}
+    catch{ /* Keep the ambient animation when permission is unavailable. */ }
+    button.remove();
+   };
+   box.append(button);
+  }else listen();
+  document.addEventListener('visibilitychange',resetTilt);
+  reduce.addEventListener('change',resetTilt);
+ }
  hero.addEventListener('pointermove',e=>{
-  if(e.pointerType==='touch'||reduce.matches)return;
+  if(e.pointerType==='touch'||usingTilt||reduce.matches)return;
   const rect=hero.getBoundingClientRect();
   const center=box.getBoundingClientRect();
   tx=.16*Math.tanh((e.clientX-center.left-center.width/2)/(center.width*.48));ty=((e.clientY-rect.top)/rect.height-.5)*.26;
  });
- hero.addEventListener('pointerleave',()=>{tx=ty=0});
+ hero.addEventListener('pointerleave',()=>{if(!usingTilt)tx=ty=0});
  function render(now){
   frame=0;
   if(!visible||document.hidden||gl.isContextLost())return;
@@ -174,11 +210,11 @@
    speed+=((tx-swing)*40-speed*4.35)*dt;
    swing+=speed*dt;
    follow+=(swing-follow)*(1-Math.exp(-5*dt));
-  }else{x=y=t=swing=speed=follow=0}
+  }else{tx=ty=x=y=t=swing=speed=follow=0}
   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   const orbit=.078*Math.sin(t*Math.PI/1.32)+x*.42;
   const drift=.012*Math.sin(t*Math.PI/1.32);
-  const tilt=.10*swing+.12*follow+drift*.5;
+  const tilt=.10*swing+.12*follow+drift*.5+(usingTilt ? .19*follow:0);
   drawMesh(meshes[0],y*.4,orbit,tilt,-tilt*1.9+speed*.025);
   drawMesh(meshes[2],y*.4,orbit,tilt);
   drawMesh(meshes[1],y*.4,orbit,drift+.75*swing);
@@ -202,7 +238,7 @@
  }
  const resize=new ResizeObserver(layout);resize.observe(box);resize.observe(stage);
  layout();
- new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)start()}).observe(box);
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)start();else resetTilt()}).observe(box);
  document.addEventListener('visibilitychange',start);reduce.addEventListener('change',start);
  c.addEventListener('webglcontextlost',()=>box.classList.remove('live'));
 })().catch(error=>console.warn("3D preview unavailable",error));

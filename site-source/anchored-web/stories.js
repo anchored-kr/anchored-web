@@ -121,7 +121,7 @@ features['speed-obby'].push([
 ])
 function articleBody(id,cover,title,refs){
  if(games[id])refs['Roblox에서 보기']='https://www.roblox.com/games/'+games[id]
- if(id==='fleet')refs['길드 소개']='https://anchored.kr/projects/anchored-guild'
+ if(id==='fleet')refs['길드 소개']='/news.html?post=origins'
  const figure=(src,label)=>`<figure><a href="${src}" target="_blank" rel="noopener"><img loading="lazy" src="${src}" alt="${label}"></a><figcaption>${label}</figcaption></figure>`
  const parts=features[id].map(([heading,text,...pics])=>`<section><h2>${heading}</h2><p>${text}</p>${pics.length?'<div class="plates">'+pics.map(pic=>{
  const [file,label]=pic.split('|')
