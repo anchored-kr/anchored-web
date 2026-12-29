@@ -157,38 +157,57 @@
  let swing=0,speed=0,follow=0;
  let tx=0,ty=0,x=0,y=0,t=0,prev=0,frame=0,visible=true;
  const sensor=window.DeviceOrientationEvent;
- let neutral=null,usingTilt=false;
- function resetTilt(){neutral=null;usingTilt=false;tx=ty=0}
+ let neutral=null,usingTilt=false,permissionButton;
+ let pitchSwing=0,pitchSpeed=0,pitchFollow=0,ax=0,az=0;
+ const screenAngle=()=>((screen.orientation?.angle??window.orientation??0)*Math.PI/180);
+ function resetTilt(){
+  neutral=null;usingTilt=false;tx=ty=ax=az=0;
+  pitchSwing=pitchSpeed=pitchFollow=0;
+ }
  function orient({beta,gamma}){
   if(reduce.matches||document.hidden||!visible||!Number.isFinite(beta)||!Number.isFinite(gamma))return;
-  // Project gravity into screen coordinates, avoiding angle jumps near portrait vertical.
-  const rad=Math.PI/180,b=beta*rad,g=gamma*rad;
-  const a=(screen.orientation?.angle??window.orientation??0)*rad;
+  permissionButton?.remove();
+  const rad=Math.PI/180,b=beta*rad,g=gamma*rad,a=screenAngle();
   const right=Math.sin(g)*Math.cos(b),down=Math.sin(b);
   const horizontal=right*Math.cos(a)+down*Math.sin(a);
   const pitch=Math.atan2(down*Math.cos(a)-right*Math.sin(a),Math.cos(g)*Math.cos(b));
   if(!neutral||neutral.a!==a)neutral={horizontal,pitch,a};
   usingTilt=true;
-  const soft=v=>Math.sign(v)*Math.max(0,Math.abs(v)-.018);
-  tx=-.34*Math.tanh(soft(horizontal-neutral.horizontal)*2.5);
-  ty=.24*Math.tanh(soft(Math.sin(pitch-neutral.pitch))*2);
+  const soft=v=>Math.sign(v)*Math.max(0,Math.abs(v)-.012);
+  tx=-.38*Math.tanh(soft(horizontal-neutral.horizontal)*2.65);
+  ty=.46*Math.tanh(soft(Math.sin(pitch-neutral.pitch))*2.45);
+ }
+ function motion({acceleration:v}){
+  if(!v||!usingTilt||!visible||document.hidden||reduce.matches)return;
+  const a=screenAngle(),lateral=v.x*Math.cos(a)-v.y*Math.sin(a);
+  // Only linear acceleration, with a small dead zone for sensor noise.
+  const impulse=n=>Number.isFinite(n)&&Math.abs(n)>.22?Math.tanh(n/3):0;
+  ax=.11*impulse(lateral);az=-.14*impulse(v.z);
  }
  if(sensor&&isSecureContext&&navigator.maxTouchPoints>0){
-  const listen=()=>window.addEventListener('deviceorientation',orient);
+  const listen=()=>{
+   window.addEventListener('deviceorientation',orient);
+   window.addEventListener('devicemotion',motion);
+  };
+  listen();
   if(typeof sensor.requestPermission==='function'){
-   const button=document.createElement('button');
+   const button=permissionButton=document.createElement('button');
    button.type='button';
-   button.textContent=({ko:'기울기 효과 켜기',ja:'傾き効果をオン'})[document.documentElement.lang]||'Enable tilt';
-   button.style.cssText='position:absolute;bottom:0;right:0;z-index:2;padding:9px 14px;border-radius:24px;border:1px solid #ffffff40;background:#081329cc;color:white;font-size:13px';
-   button.hidden=reduce.matches;
-   reduce.addEventListener('change',()=>button.hidden=reduce.matches);
-   button.onclick=async()=>{
-    try{if(await sensor.requestPermission()==='granted')listen()}
-    catch{ /* Keep the ambient animation when permission is unavailable. */ }
-    button.remove();
-   };
-   box.append(button);
-  }else listen();
+   button.textContent=({ko:'탭하여 기울기 켜기',ja:'タップで傾き効果をオン'})[document.documentElement.lang]||'Tap to enable tilt';
+   button.style.cssText='position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;justify-content:center;padding:0 0 6px;color:#d2e2fc;font-size:12px;background:none';
+   async function enable(tapped){
+    if(reduce.matches||usingTilt)return;
+    try{
+     const result=await sensor.requestPermission();
+     if(result==='granted'){button.remove();listen();return}
+     if(tapped){button.remove();return}
+    }catch{ /* A first-time grant requires a user gesture. */ }
+    if(!usingTilt&&!reduce.matches&&!tapped)box.append(button);
+   }
+   button.onclick=()=>enable(true);
+   reduce.addEventListener('change',()=>{if(reduce.matches)button.remove();else enable(false)});
+   enable(false);
+  }
   document.addEventListener('visibilitychange',resetTilt);
   reduce.addEventListener('change',resetTilt);
  }
@@ -207,7 +226,11 @@
    t+=elapsed;const fade=1-Math.exp(-dt*4);
    x+=(tx-x)*fade;y+=(ty-y)*fade;
    // Damped pendulum with a slower response at the chain joints.
-   speed+=((tx-swing)*40-speed*4.35)*dt;
+   speed+=((tx+ax-swing)*40-speed*(usingTilt?5.5:4.35))*dt;
+   pitchSpeed+=((ty+az-pitchSwing)*46-pitchSpeed*6.2)*dt;
+   pitchSwing+=pitchSpeed*dt;
+   pitchFollow+=(pitchSwing-pitchFollow)*(1-Math.exp(-5*dt));
+   ax*=Math.exp(-8*dt);az*=Math.exp(-8*dt);
    swing+=speed*dt;
    follow+=(swing-follow)*(1-Math.exp(-5*dt));
   }else{tx=ty=x=y=t=swing=speed=follow=0}
@@ -215,9 +238,10 @@
   const orbit=.078*Math.sin(t*Math.PI/1.32)+x*.42;
   const drift=.012*Math.sin(t*Math.PI/1.32);
   const tilt=.10*swing+.12*follow+drift*.5+(usingTilt ? .19*follow:0);
-  drawMesh(meshes[0],y*.4,orbit,tilt,-tilt*1.9+speed*.025);
-  drawMesh(meshes[2],y*.4,orbit,tilt);
-  drawMesh(meshes[1],y*.4,orbit,drift+.75*swing);
+  const hinge=usingTilt ? pitchFollow*.42 : y*.4;
+  drawMesh(meshes[0],hinge,orbit,tilt,-tilt*1.9+speed*.025);
+  drawMesh(meshes[2],hinge,orbit,tilt);
+  drawMesh(meshes[1],usingTilt ? pitchSwing*.84 : hinge,orbit,drift+.75*swing);
   box.classList.add('live');
   if(!reduce.matches)start();
  }
