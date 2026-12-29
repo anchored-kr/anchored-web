@@ -4,6 +4,25 @@ import type { NextConfig } from "next";
 // which a static export cannot host. Live hosting is Vercel; the old GitHub Pages
 // deploy (which needed `output: "export"` + a basePath) has been removed.
 const nextConfig: NextConfig = {
+  trailingSlash: true,
+  async rewrites() {
+    // Serve pre-rendered localized documents before the legacy home route.
+    const paths = ["", "community/", "work/", "ip/", "korea/", "news/"];
+    return {
+      beforeFiles: ["/", "/en/", "/ja/"].flatMap(prefix => [
+        ...paths.map(path => ({
+          source: prefix + path,
+          destination: prefix + path + "index.html",
+        })),
+        ...["news/:post/", "news/category/:group/"].map(path => ({
+          source: prefix + path,
+          destination: prefix + path + "index.html",
+        })),
+      ]),
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   images: {
     unoptimized: true,
   },

@@ -1,0 +1,1 @@
+{"private":true,"scripts":{"build":"python3 build_anchored.py"},"devDependencies":{"playwright":"1.62.1"}}

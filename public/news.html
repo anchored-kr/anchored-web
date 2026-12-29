@@ -1,0 +1,4 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Anchored News</title></head><body><a href="/news/">앵커드 소식</a><script>
+const q=new URLSearchParams(location.search),l=q.get('lang'),p=q.get('post'),c=({'프레스':'press','게임':'games','밋업':'meetups','길드·캠프':'guild'})[q.get('group')]
+location.replace((['en','ja'].includes(l)?'/'+l:'/').replace(/\/$/,'')+'/news/'+(p&&/^[a-z0-9-]+$/.test(p)?p+'/':c?'category/'+c+'/':''))
+</script></body></html>

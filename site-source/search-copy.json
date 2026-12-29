@@ -1,0 +1,26 @@
+{
+ "":[
+ ["앵커드 | 한국 게임 개발자 커뮤니티·플랫폼 협력·IP 게임화","앵커드는 한국 게임 개발자 커뮤니티 앵커드 길드를 운영합니다. 글로벌 플랫폼의 한국 개발팀 발굴과 SDK 도입, 게임 출시를 지원하고 IP 보유사와 독립 개발팀을 연결합니다."],
+ ["Anchored | Game Developer Relations in Korea and IP Partnerships","Anchored runs a community of game developers in Korea. We help platforms onboard Korean teams, integrate SDKs and launch games, and connect IP owners with independent studios."],
+ ["アンカード | 韓国ゲーム開発者コミュニティ・開発者支援・IPゲーム化","アンカードは韓国のゲーム開発者コミュニティを運営し、海外プラットフォームの韓国での開発チーム発掘、SDK導入、ゲーム公開や、IP保有企業と独立開発チームの連携を支援します。"]],
+ "community/":[
+ ["앵커드 길드 | 한국 로블록스 개발자 커뮤니티","앵커드 길드에서 로블록스 개발자와 작품을 공유하고 동료를 만나세요. 한국 개발자 밋업과 겨울 캠프, 데모데이 기록과 참여 방법을 소개합니다."],
+ ["Anchored Guild | Korean Roblox Developer Community","Meet fellow Roblox developers in Korea, share games and explore Anchored Guild meetups, winter camps, demo days and ways to participate."],
+ ["アンカードギルド | 韓国のRoblox開発者コミュニティ","韓国のRoblox開発者が作品を共有し、仲間と出会うアンカードギルド。交流会、冬季キャンプ、デモデイの記録と参加方法を紹介します。"]],
+ "korea/":[
+ ["한국 게임 개발자 관계 구축(DevRel)·SDK 도입 지원 | 앵커드","글로벌 게임 플랫폼과 제작도구 기업을 위해 한국 개발팀 발굴, 한국어 온보딩, SDK 연동과 출시를 지원합니다. 공개 30일 후 업데이트와 이탈 원인을 영어로 보고합니다."],
+ ["Korea DevRel for Game Platforms and SDKs | Anchored","Reach Korean game developers with local onboarding, SDK integration, workshops and launch support. Get English reports on blockers and activity 30 days after launch."],
+ ["韓国ゲーム開発者向けDevRel・SDK導入支援 | アンカード","韓国での開発チーム募集、韓国語での導入支援、SDK連携、ゲーム公開を支援します。公開30日後の更新状況と離脱理由を英語で報告します。"]],
+ "ip/":[
+ ["원작 IP 게임화와 독립 개발팀 매칭 | 앵커드","앵커드는 IP 보유사와 독립 개발팀을 연결하고 원작 게임화 범위와 권리, 제작 일정, 검수 및 출시 후 성과 관리를 조율합니다. 로블록스 협업 사례를 확인하세요."],
+ ["IP Adaptation and Roblox Game Partnerships | Anchored","Connect with independent game teams to adapt your IP. Anchored coordinates rights, production milestones, reviews and post-launch reporting. Explore Roblox projects."],
+ ["IPのゲーム化と独立開発チームの連携 | アンカード","IP保有企業と独立開発チームをつなぎ、権利範囲、制作日程、監修、公開後の成果確認を調整します。Robloxでの協業事例を紹介します。"]],
+ "work/":[
+ ["로블록스 게임·IP 협업·개발자 프로그램 사례 | 앵커드","Anomaly Survival, 빵신TV OX 퀴즈쇼 등 앵커드가 참여한 게임과 개발자 프로그램을 살펴보세요. 프로젝트별 역할과 개발 과정, 게임 운영 기록을 소개합니다."],
+ ["Roblox Projects and Developer Programs | Anchored","Explore Anchored’s roles in Anomaly Survival, Pangshin TV’s live quiz and other Roblox projects, alongside developer programs and live game operations."],
+ ["Robloxのゲーム制作・IP協業・開発者支援事例 | アンカード","Anomaly SurvivalやパンシンTVの○×クイズショーなど、各プロジェクトでの担当範囲と開発過程、ゲーム運営、開発者プログラムを紹介します。"]],
+ "news/":[
+ ["게임 출시·개발자 행사·언론 보도 | 앵커드 소식","앵커드의 게임 출시와 업데이트, 로블록스 개발자 밋업, 앵커드 길드 활동, 겨울 캠프와 언론 보도를 한곳에서 확인하세요."],
+ ["Game Releases, Meetups and Press | Anchored News","Follow Anchored game launches, updates, developer meetups, Roblox community programs, winter camps and press coverage."],
+ ["ゲーム公開・交流会・メディア掲載 | アンカードニュース","アンカードのゲーム公開とアップデート、Roblox開発者交流会、ギルドの活動、冬季キャンプ、メディア掲載をお届けします。"]]
+}
