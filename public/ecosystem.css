@@ -183,3 +183,62 @@ footer .copyright{font-size:13px;color:#abb9cf}@media(max-width:740px){footer .c
 .analysis-note{font-size:17px;margin:34px 0 0}#journey h2,#services h2,#samples h2{text-wrap:balance}@media(max-width:740px){#journey h2{font-size:min(8vw,40px)}}
 #join .btn{margin-bottom:12px}
 @media(max-width:740px){#join .btn{display:flex;width:fit-content;font-size:14px;padding:15px 18px}#join .sub{margin:10px 18px 0 0}#network .sub{display:block;margin:22px 0 0}}
+/* Local field photography */
+.guild-banner{padding-bottom:0}
+.guild-banner .wrap{background:#09162e;color:#fff;border-radius:26px;position:relative;isolation:isolate;overflow:hidden}
+.guild-banner img,.guild-banner .wrap:after{position:absolute;inset:0 0 0 auto;width:65%;height:100%;object-fit:cover;z-index:-2}
+.guild-banner .wrap:after{content:"";background:linear-gradient(90deg,#09162e 1%,#09162ebd 25%,#09162e0a 90%);z-index:-1}
+.guild-banner .wrap>div{padding:clamp(36px,5vw,78px);width:63%}
+.guild-banner small,.camp-film small,.year-film small{font-size:13px;letter-spacing:.01em;margin:12px 0 0}
+.guild-banner small,.camp-film div+div small{color:#abcbff;letter-spacing:.13em;margin:0 0 16px;font-weight:700;opacity:1}
+.guild-banner h2:before{display:none}
+.guild-banner h2{font-size:clamp(32px,3.25vw,52px);text-wrap:balance}
+.guild-banner p{font-size:18px;color:#d0dced;margin:20px 0 26px;max-width:510px}
+.guild-banner .btn{background:#bcff79;color:#0a1831;margin:0}
+.guild-banner .sub{display:inline-block;margin-top:14px}
+.camp-film,.year-film{display:grid;align-items:center;gap:5.5%;margin-top:44px}
+.camp-film{grid-template-columns:40% 1fr;border-radius:24px;background:linear-gradient(120deg,#203d78,#0b1932 72%);color:#fff;padding:4%}
+.camp-film video,.year-film video{width:100%;border-radius:15px;display:block;background:#071224}
+.camp-film video{aspect-ratio:832/860;object-fit:cover}
+.camp-film h3,.year-film h3{font-size:clamp(25px,2.5vw,40px);text-wrap:balance}
+.camp-film p,.year-film p{font-size:17px;margin:16px 0 24px;line-height:1.7}
+.camp-film p{color:#cedcf6}
+.camp-film ol{list-style:none;counter-reset:camp;padding:0;margin:16px 0 28px}
+.camp-film li{border-top:1px solid #ffffff25;padding:12px 0;display:flex;gap:20px}
+.camp-film li:before{counter-increment:camp;content:'0' counter(camp);color:#92beff;font-weight:700}
+.camp-film a{color:#bcff79}
+.year-film{grid-template-columns:36% 1fr;align-items:stretch}
+.year-film>a{position:relative;overflow:hidden;border-radius:18px}
+.year-film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.year-film span{position:absolute;bottom:18px;left:22px;border-radius:30px;padding:6px 15px;color:#fff;background:#081123bf;font-size:14px}
+.year-film video{aspect-ratio:16/9;object-fit:cover}
+.boss-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;counter-reset:boss;margin:40px 0 12px}
+.boss-strip figure{margin:0}
+.boss-strip img{width:100%;aspect-ratio:1.78;object-fit:cover;border-radius:15px}
+.boss-strip figcaption{display:flex;gap:12px;font-weight:640;font-size:16px;margin-top:15px}
+.boss-strip figcaption:before{counter-increment:boss;content:'0' counter(boss);color:#3469ee}
+.markset .m-golmok{width:74px;height:74px}
+.markset .m-golmok img{max-height:74px;border-radius:12px}
+@media(max-width:900px){
+.guild-banner .wrap>div{width:78%}
+.camp-film,.year-film{gap:24px}
+.camp-film li,.camp-film p,.year-film p{font-size:15px}
+}
+@media(max-width:740px){
+.guild-banner .wrap{display:flex;flex-direction:column-reverse;border-radius:20px}
+.guild-banner .wrap>div{width:100%;padding:0 24px 32px}
+.guild-banner .wrap:after{display:none}
+.guild-banner img{width:100%;height:auto;aspect-ratio:1.8;position:static;mask-image:linear-gradient(black 58%,transparent)}
+.guild-banner h2{font-size:clamp(25px,6.4vw,35px)}
+.guild-banner p{font-size:16px}
+.guild-banner .btn{font-size:13px;padding:13px 16px}
+.guild-banner .sub{display:block!important;margin:18px 0 0!important}
+.camp-film,.year-film,.boss-strip{grid-template-columns:1fr;gap:24px;margin-top:30px}
+.year-film>a{aspect-ratio:1.28}
+.year-film img{object-position:50% 24%}
+.camp-film{padding:22px}
+.camp-film li{gap:12px}
+.boss-strip figcaption{margin-top:10px}
+}
+#boss-case h2,.year-film h3,.camp-film h3{text-wrap:balance}
+@media(max-width:740px){.guild-banner p,.camp-film p,.year-film p{text-wrap:pretty}}

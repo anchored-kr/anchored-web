@@ -119,6 +119,10 @@ features['speed-obby'].push([
  "28단계에서 왜 멈췄을까",
  "2026년 4월 19일부터 5월 2일까지 스테이지 사이 30개 구간을 분석했습니다. 6곳에서 이탈률이 10%를 넘었습니다. 28단계에서 29단계로 넘어가는 구간은 판정 조건을 바꾼 뒤에도 이탈률이 52.83%에서 56.67%로 오히려 높아졌습니다. 이에 컨베이어 6개가 연달아 놓인 구간의 배치와 난이도를 우선 검토했습니다."
 ])
+features['origins'][1].push("field/stage24.webp|2024년 제2회 밋업에서 발표하는 백인우 대표")
+features['meet26'][0].push("field/stage26.webp|2026 한국 로블록스 개발자 밋업 · 백인우 대표 발표")
+features['school'][1].push("field/studio.webp|앵커드 스쿨에서 로블록스 스튜디오로 게임을 테스트하는 모습")
+features['anomaly-survival'].push(["왕관으로 알아보는 보스", "세 모델 가운데 왕관을 쓴 초록색 캐릭터에 주목해 보세요. 게임 안에서는 플레이어보다 훨씬 큰 적으로 등장합니다. 바닥에 붉은 경고 구역이 나타나면 공격이 닿을 범위를 확인하고 피할 수 있습니다.", "field/models.webp|게임용 보스 3종 · Blender 렌더링", "field/combat.webp|왕관을 쓴 보스와의 전투 · 실제 플레이 화면"])
 function articleBody(id,cover,title,refs){
  if(games[id])refs['Roblox에서 보기']='https://www.roblox.com/games/'+games[id]
  if(id==='fleet')refs['길드 소개']='/news.html?post=origins'

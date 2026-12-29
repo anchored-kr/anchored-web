@@ -10,7 +10,8 @@ const articleLocales = {
    ],
    [
     "Meeting in person in summer 2023",
-    "Anchored was founded on May 18, 2022. On July 29, 2023, we held our first in-person Roblox developer meetup in Korea. Developers took the stage to present the projects they had been sharing online."
+    "Anchored was founded on May 18, 2022. On July 29, 2023, we held our first in-person Roblox developer meetup in Korea. Developers took the stage to present the projects they had been sharing online.",
+    "Inwoo Baek at the second developer meetup in 2024"
    ],
    [
     "From 422 to 1,656 members",
@@ -27,7 +28,8 @@ const articleLocales = {
    ],
    [
     "2023年夏、オンラインの仲間と対面",
-    "2022年5月18日にアンカードが設立されました。翌年7月29日、韓国で初の自社主催Roblox開発者交流会を開催。開発者たちが掲示板で紹介していた作品を自ら壇上で発表しました。"
+    "2022年5月18日にアンカードが設立されました。翌年7月29日、韓国で初の自社主催Roblox開発者交流会を開催。開発者たちが掲示板で紹介していた作品を自ら壇上で発表しました。",
+    "2024年の第2回交流会で登壇するペク・イヌ代表"
    ],
    [
     "422人から1,656人へ",
@@ -181,6 +183,12 @@ const articleLocales = {
    [
     "Beta release in December 2026",
     "For this IP collaboration with SOMACGUFFIN and Sandbox Network, Anchored turned situations from the animations into multiplayer battles and implemented them in Luau. We continue to operate and update the beta."
+   ],
+   [
+    "Recognizing the boss by its crown",
+    "Look for the crowned green character in the middle of the lineup. In the game, it towers over the player. A red warning zone on the ground shows where the attack will land so players can dodge.",
+    "Three boss models · Blender render",
+    "Facing the crowned boss · Gameplay capture"
    ]
   ],
   [
@@ -206,6 +214,12 @@ const articleLocales = {
    [
     "2026年12月にベータ版を公開",
     "ソマックガフィンとサンドボックスネットワークとのIPコラボです。アンカードはアニメの場面を複数人で遊べる戦闘として企画し、Luauで実装しました。ベータ公開後も運営と更新を続けています。"
+   ],
+   [
+    "王冠が目印のボス",
+    "中央の王冠をかぶった緑のキャラクターは、ゲームではプレイヤーを見下ろす大きな敵として登場します。地面の赤い予告範囲を見て攻撃を避けられます。",
+    "ボス3体のモデル・Blenderレンダリング",
+    "王冠をかぶったボスとの戦闘・実際のプレイ画面"
    ]
   ]
  ],
@@ -781,7 +795,8 @@ const articleLocales = {
    [
     "Six hours in Gangnam",
     "The meetup began at 2 p.m. on Saturday, February 28, at LINE Games Café on the ground floor of AP Tower, 218 Teheran-ro, Gangnam-gu, Seoul. Roblox developers and creators took center stage until 8 p.m.",
-    "A speaker beside the presentation screen"
+    "A speaker beside the presentation screen",
+    "Inwoo Baek speaking at the 2026 Korean Roblox Developer Meetup"
    ],
    [
     "After the talks",
@@ -800,7 +815,8 @@ const articleLocales = {
    [
     "江南で過ごした6時間",
     "2月28日土曜日の午後2時、ソウル市江南区テヘラン路218、APタワー1階のLINE Gamesカフェで始まりました。午後8時までの主役はRoblox開発者とクリエイターでした。",
-    "画面の横に立つ登壇者"
+    "画面の横に立つ登壇者",
+    "2026年韓国Roblox開発者交流会で登壇するペク・イヌ代表"
    ],
    [
     "発表が終わっても続く会話",
@@ -825,7 +841,8 @@ const articleLocales = {
    ],
    [
     "Six games in four weeks",
-    "A team takes the scenes each member imagines and makes them playable for someone else. That means agreeing on where players start, which actions change what’s on screen and when a round ends. The 16 participants completed six games."
+    "A team takes the scenes each member imagines and makes them playable for someone else. That means agreeing on where players start, which actions change what’s on screen and when a round ends. The 16 participants completed six games.",
+    "Testing a game in Roblox Studio at Anchored School"
    ],
    [
     "February 12: time to play",
@@ -844,7 +861,8 @@ const articleLocales = {
    ],
    [
     "4週間で完成した6作品",
-    "それぞれが思い描いた場面を他の人が操作できる形にするのがチーム制作です。どこから始め、どんな行動で画面が変わり、どこで一周が終わるかをすり合わせます。今回は16人で6作品を完成させました。"
+    "それぞれが思い描いた場面を他の人が操作できる形にするのがチーム制作です。どこから始め、どんな行動で画面が変わり、どこで一周が終わるかをすり合わせます。今回は16人で6作品を完成させました。",
+    "アンカードスクールでRoblox Studioを使ってゲームをテストする様子"
    ],
    [
     "2月12日、自分たちのゲームを起動",
