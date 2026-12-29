@@ -1,5 +1,40 @@
 const articleLocales = {
- "origins": [[["Anchored’s founder first encountered Roblox in 2021 while teaching students how to make games."], ["After class, who will play your game?", "Changing a line of code can change how a character moves. Watching someone play raises different questions. Is the first obstacle too difficult? Can a player find the way without instructions? In Anchored Guild, developers share unfinished games, watch one another play and trade ideas for the next version."], ["In 2023, developers took the stage", "On July 29, 2023, developers presented their projects at our first Korean Roblox Developer Meetup. We held the meetup every year through 2026. At our winter camp, 16 participants completed six games in four weeks and demonstrated them at LINE Games.", "Winter camp demo day at LINE Games"]], [["アンカードの代表が初めてRobloxに触れたのは2021年。プログラミング講師としてゲームの作り方を教えていた頃です。"], ["授業が終わったら、作ったゲームを誰と遊ぶ？", "コードを一行変えるとキャラクターの動きが変わります。誰かが遊ぶ姿を見ると、別の疑問が浮かびます。最初の障害物は難しすぎないか。説明なしで道が分かるか。アンカードギルドでは制作途中のゲームを共有し、互いのプレイを見ながら次のバージョンのアイデアを交換しています。"], ["2023年、開発者がステージに立つ", "2023年7月29日、初の韓国Roblox開発者交流会で開発者がプロジェクトを発表しました。交流会は2026年まで4年連続で開催。冬季キャンプでは16人が4週間でゲーム6作品を完成させ、LINE Gamesで実演しました。", "冬季キャンプのデモデイ"]]],
+ "origins": [
+  [
+   [
+    "In 2021, Anchored’s founder first encountered Roblox while teaching coding to elementary school students. When class ended, students working on their own games still had questions."
+   ],
+   [
+    "A place between lessons",
+    "Our founder opened an online space where students could help each other between lessons. Some posted questions while others shared solutions. Soon they were showing unfinished games and looking for teammates. The group’s original name was Attereum Guild."
+   ],
+   [
+    "Meeting in person in summer 2023",
+    "Anchored was founded on May 18, 2022. On July 29, 2023, we held our first in-person Roblox developer meetup in Korea. Developers took the stage to present the projects they had been sharing online."
+   ],
+   [
+    "From 422 to 1,656 members",
+    "From 422 members in 2023, Anchored Guild grew to 1,656 in December 2026, becoming Korea’s largest Roblox developer community. We held meetups four years in a row. Attendance rose from 96 in 2025 to 134 in 2026. First-time and experienced developers still answer each other’s questions in the Guild."
+   ]
+  ],
+  [
+   [
+    "2021年、アンカードの代表は小学生にプログラミングを教える中でRobloxに出会いました。授業が終わっても、自分のゲームを作る子どもたちには聞きたいことが残っていました。"
+   ],
+   [
+    "次の授業を待たずに",
+    "授業後も生徒同士で質問に答え合えるよう、オンラインの場を開きました。質問する人、解決方法を教える人が少しずつ集まり、やがて制作途中の作品を見せ合い、仲間を探す場になりました。当初の名前はエッテリウムギルドでした。"
+   ],
+   [
+    "2023年夏、オンラインの仲間と対面",
+    "2022年5月18日にアンカードが設立されました。翌年7月29日、韓国で初の自社主催Roblox開発者交流会を開催。開発者たちが掲示板で紹介していた作品を自ら壇上で発表しました。"
+   ],
+   [
+    "422人から1,656人へ",
+    "2023年に422人だったギルドは、2026年12月には会員1,656人の韓国最大のRoblox開発者コミュニティに成長しました。交流会は4年連続で開催し、来場者は2025年の96人から2026年の134人に増加。今も初心者と経験者が互いの質問に答えています。"
+   ]
+  ]
+ ],
  "table-flip": [
   [
    [
@@ -1025,9 +1060,87 @@ const articleLocales = {
     "得意なジャンル、希望する役割、参加できる時期をお知らせください。作りたいゲームの中心となる場面を一文で添えると、どんな仲間を探しているか伝わりやすくなります。"
    ]
   ]
+ ],
+ "space-explorers": [
+  [
+   [
+    "In 2022, Anchored ran Roblox Space Explorers, an online science program for the National Children’s Science Center in Korea. Children met in Roblox to explore space together."
+   ],
+   [
+    "Joining a space expedition from home",
+    "Preparing the class began with helping children join from home. We documented Roblox Studio installation issues and fixes and prepared lessons for successive groups. The center’s July 2022 video introduces the program."
+   ]
+  ],
+  [
+   [
+    "2022年、アンカードは韓国の国立子ども科学館でオンライン科学教育プログラム「Roblox宇宙探査隊」を担当しました。子どもたちがRobloxに集まり、一緒に宇宙を探検する授業です。"
+   ],
+   [
+    "自宅から宇宙探査に参加",
+    "自宅から参加できるよう、Roblox Studioのインストール時に起こる問題と対処法をまとめ、各期の授業を準備しました。科学館が2022年7月に公開した動画でプログラムを紹介しています。"
+   ]
+  ]
+ ],
+ "science-awards": [
+  [
+   [
+    "Anchored’s founder judged games made by children for the National Children’s Science Center’s Metaverse Game Developer Competition and hosted the awards ceremony on October 21, 2023."
+   ],
+   [
+    "From lessons to an original game",
+    "The program for elementary school students included ten recorded lessons on Roblox Studio and game creation, plus four live sessions with Q&A and competition guidance. Entrants submitted a project plan and a playable creation online."
+   ],
+   [
+    "From judging to the ceremony",
+    "Judging took place on September 24, followed by a rehearsal on October 18. Three days later, Anchored’s founder hosted the awards presentation. The center published the full ceremony on its official channel."
+   ]
+  ],
+  [
+   [
+    "アンカードの代表が韓国の国立子ども科学館のメタバースゲーム開発コンテストで子どもたちの作品を審査し、2023年10月21日の授賞式で司会を務めました。"
+   ],
+   [
+    "学んだ技術で自分のゲームを制作",
+    "小学生向けの講座ではRoblox Studioの使い方と制作実習を学ぶ動画10回に加え、質疑応答や大会案内を含むライブ授業4回を実施。参加者は企画書と作品をオンラインで提出しました。"
+   ],
+   [
+    "審査から授賞式まで",
+    "9月24日に作品審査、10月18日にリハーサルを行い、3日後の授賞式ではアンカードの代表が司会を担当しました。科学館の公式チャンネルで授賞式の全編をご覧いただけます。"
+   ]
+  ]
+ ],
+ "constellations": [
+  [
+   [
+    "In 2024, Anchored ran Roblox Constellation Explorers at Korea’s National Children’s Science Center. Children learned how to find constellations in the night sky and designed their own."
+   ],
+   [
+    "Finding stars and connecting the dots",
+    "After studying the twelve zodiac constellations and ways to locate them, children connected stars into shapes of their own. Practical sessions covered navigating Roblox Studio, configuring packages from the Toolbox and using plugins."
+   ],
+   [
+    "Four Saturdays together",
+    "Two groups each met on four Saturdays. The second cohort ran from October 12 to November 2 and the third from November 23 to December 14. The center’s video shows the class in action."
+   ]
+  ],
+  [
+   [
+    "2024年、アンカードは韓国の国立子ども科学館で「Roblox星座探査隊」を担当しました。子どもたちは夜空で星座を見つける方法を学び、オリジナルの星座を作りました。"
+   ],
+   [
+    "星を見つけ、つなぎ、形にする",
+    "黄道十二星座と星座の探し方を学び、思い描いた形に星をつなぎました。Roblox Studioの実習では基本操作からツールボックスのパッケージ設定、プラグインの使い方まで扱いました。"
+   ],
+   [
+    "土曜日に集まる探査隊",
+    "第2期は10月12日から11月2日まで、第3期は11月23日から12月14日まで、それぞれ毎週土曜日に全4回の授業を行いました。科学館の公式動画で授業の様子をご覧いただけます。"
+   ]
+  ]
  ]
 };
 const newsLabels={
+'과학관 공식 영상 ↗':['Official video from the science center ↗','科学館の公式動画 ↗'],
+'교육·경진대회 안내 ↗':['Program and competition details ↗','講座・大会の案内 ↗'],
 '2023년 첫 한국 로블록스 개발자 밋업':['The first Korean Roblox Developer Meetup in 2023', '2023年の第1回韓国Roblox開発者交流会'],
 '앵커드 프로젝트 소개 ↗':['Anchored project page ↗','プロジェクト紹介 ↗'],
 'Roblox에서 보기 ↗':['View on Roblox ↗','Robloxで見る ↗'],

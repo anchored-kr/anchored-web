@@ -1015,10 +1015,6 @@
   "In Speed Obby, we analyzed 30 stage transitions and identified six with drop-off above 10%.",
   "Speed Obbyではステージ間の30区間を分析し、離脱率が10%を超える6区間を特定しました。"
  ],
- "2021년, 앵커드 대표는 코딩 강사로 로블록스를 처음 만났습니다. 2023년 첫 밋업에서는 개발자들이 직접 무대에 올라 자신이 만든 게임을 소개했습니다.": [
-  "Our founder first worked with Roblox as a coding instructor in 2021. At our first meetup in 2023, developers took the stage to present their own games.",
-  "アンカードの代表がRobloxに初めて触れたのは、プログラミング講師として活動していた2021年です。2023年の初の交流会では、開発者たちが自ら登壇し、制作したゲームを紹介しました。"
- ],
  "앵커드의 시작 읽기 ↗": [
   "Read our story ↗",
   "アンカードの始まりを読む ↗"
@@ -1026,5 +1022,9 @@
  "앵커드 길드 디스코드 바로가기 ↗": [
   "Join Anchored Guild on Discord ↗",
   "アンカードギルドのDiscordに参加 ↗"
+ ],
+ "2021년, 로블록스 코딩을 가르치던 앵커드 대표는 수업이 끝난 뒤에도 학생들이 질문을 주고받을 공간을 만들었습니다. 한두 명씩 동료가 늘며 국내 최대 로블록스 개발자 커뮤니티인 앵커드 길드로 성장했습니다. 2023년부터는 매년 오프라인 밋업에서 서로의 게임을 직접 플레이합니다.": [
+  "In 2021, our founder created a space where students could keep asking each other questions after Roblox coding lessons. One developer at a time, it grew into Anchored Guild, Korea’s largest Roblox developer community. Since 2023, members have met in person every year to play each other’s games.",
+  "2021年、Robloxのプログラミングを教えていたアンカードの代表は、授業後も生徒同士で質問し合える場を作りました。仲間が一人ずつ増え、韓国最大のRoblox開発者コミュニティ「アンカードギルド」に成長。2023年からは毎年、交流会で互いのゲームをプレイしています。"
  ]
 }
