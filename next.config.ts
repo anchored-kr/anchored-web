@@ -5,6 +5,13 @@ import type { NextConfig } from "next";
 // deploy (which needed `output: "export"` + a basePath) has been removed.
 const nextConfig: NextConfig = {
   trailingSlash: true,
+  async redirects() {
+    return [
+      { source: "/about/", destination: "/", permanent: true },
+      { source: "/all/", destination: "/work/", permanent: true },
+      { source: "/projects/", destination: "/work/", permanent: true },
+    ];
+  },
   async rewrites() {
     // Serve pre-rendered localized documents before the legacy home route.
     const paths = ["", "community/", "work/", "ip/", "korea/", "news/"];

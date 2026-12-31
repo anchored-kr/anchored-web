@@ -89,6 +89,12 @@ try{
  const item={'@type':id?'Article':route==='news/'||route==='work/'?'CollectionPage':'WebPage','@id':url+'#page',url,name:title,description:desc,inLanguage:lang,image,publisher,isPartOf:{'@id':site['@id']}}
  if(id)Object.assign(item,{headline:one('h1').textContent,author:publisher,mainEntityOfPage:url,articleBody:all('article > p,article section p').map(el=>el.textContent).join('\n')})
  const graph=[org,site,item]
+ if(!route){
+   const primary={'@type':'ImageObject','@id':url+'#primaryimage',url:image,contentUrl:image,width:1200,height:630}
+   item.primaryImageOfPage={'@id':primary['@id']}
+   item.thumbnailUrl=image
+   graph.push(primary)
+ }
  if(['korea/','ip/'].includes(route)){
  const service={'@type':'Service','@id':url+'#service',name:title.split(' | ')[0],description:desc,provider:publisher,url}
  graph.push(service);item.mainEntity={'@id':service['@id']}
