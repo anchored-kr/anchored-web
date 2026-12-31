@@ -75,6 +75,7 @@ try{
  const image=route===''?root+'/anchored-share.jpg':abs(img?.getAttribute('src')||'/guild-06658.jpg')
  if(img&&route!==''){img.removeAttribute('loading');img.setAttribute('fetchpriority','high')}
  add('link',{rel:'canonical',href:url})
+ if(local==='/')add('meta',{name:'google-site-verification',content:'m8WUlUZk5D--wv7EAb7Wbw3rhxxqQxKWF0g8g8_SGj8'})
  if(!one('link[rel=icon]'))add('link',{rel:'icon',href:'/mark.png'})
  for(const l of [...langs,'x-default'])add('link',{rel:'alternate',hreflang:l,href:root+(['en','ja'].includes(l)?'/'+l+'/':'/')+route})
  for(const [name,content] of Object.entries({description:desc,robots:group?'noindex,follow':'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1','twitter:card':'summary_large_image','twitter:title':title,'twitter:description':desc,'twitter:image':image}))add('meta',{name,content})
