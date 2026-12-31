@@ -95,6 +95,22 @@ try{
  graph.push({'@type':'BreadcrumbList',itemListElement:crumbs.map(([name,item],n)=>({'@type':'ListItem',position:n+1,name,item}))})
  }
  add('script',{type:'application/ld+json'}).textContent=JSON.stringify({'@context':'https://schema.org','@graph':graph}).replaceAll('<','\\u003c')
+ const recaps={meet26:'Da_Gq6mqOxI',meet25:'1rEJD2MqAs8',meet24:'7q1g67wwx7Y',meet23:'nJKsp5X2Hak'}
+ const hub=route==='community/'
+ if(hub||recaps[id]){
+ const label=['밋업 스케치','Meetup highlights','ミートアップのダイジェスト'][idx]
+ const block=doc.createElement('div')
+ block.className='meetup-recaps'
+ block.innerHTML='<h3>'+label+'</h3>'+Object.entries(recaps).filter(([key])=>hub||key===id).map(([key,code],i)=>{
+ const year='20'+key.slice(-2)
+ return '<details name="meetup-video" '+(!i?'open':'')+'><summary>'+year+'　<span>▶</span></summary><iframe loading="lazy" title="'+year+' '+label+'" src="https://www.youtube-nocookie.com/embed/'+code+'" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v='+code+'" target="_blank" rel="noopener">'+year+' · YouTube ↗</a></details>'
+ }).join('')
+ const style=doc.createElement('style')
+ style.textContent='.meetup-recaps{max-width:920px;margin:48px auto;color:inherit}.meetup-recaps h3{font-size:clamp(23px,3vw,34px);margin:0 0 20px}.meetup-recaps details{border-top:1px solid #899abd55}.meetup-recaps summary{display:flex;justify-content:space-between;padding:16px 0;font-size:19px;font-weight:750;cursor:pointer}.meetup-recaps summary::-webkit-details-marker{display:none}.meetup-recaps summary span{color:#5676ff;font-size:14px}.meetup-recaps details[open] span{transform:rotate(90deg)}.meetup-recaps iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:16px;background:#081221}.meetup-recaps details a{display:block;text-align:right;margin:12px 0 20px;font-size:14px}'
+ doc.head.append(style)
+ if(hub)one('.year-film').after(block)
+ else one('article section').before(block)
+ }
  return {html:'<!doctype html>'+doc.documentElement.outerHTML,assets:all('img[src],video[poster],source[src],script[src],link[rel=stylesheet],link[rel=icon]').map(e=>e.getAttribute('src')||e.getAttribute('poster')||e.getAttribute('href')),links:all('a[href^="/"]').map(a=>a.getAttribute('href'))}
  },{input,root,route,local,base,id,group,lang,idx,groups,meta:copy[route]?.[idx],langs,homeScript:route?'':read('news.js')})
  save(local.slice(1)+'index.html',result.html)
