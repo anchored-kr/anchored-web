@@ -72,13 +72,18 @@ try{
  const add=(tag,attrs)=>{const el=doc.createElement(tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);doc.head.append(el);return el}
  const url=root+local,locale=['ko_KR','en_US','ja_JP'][idx]
  const img=one('article figure img,.intro img,.mosaic img,.rows img')
- const image=abs(img?.getAttribute('src')||'/guild-06658.jpg')
+ const image=route===''?root+'/anchored-share.jpg':abs(img?.getAttribute('src')||'/guild-06658.jpg')
  if(img&&route!==''){img.removeAttribute('loading');img.setAttribute('fetchpriority','high')}
  add('link',{rel:'canonical',href:url})
  if(!one('link[rel=icon]'))add('link',{rel:'icon',href:'/mark.png'})
  for(const l of [...langs,'x-default'])add('link',{rel:'alternate',hreflang:l,href:root+(['en','ja'].includes(l)?'/'+l+'/':'/')+route})
  for(const [name,content] of Object.entries({description:desc,robots:group?'noindex,follow':'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1','twitter:card':'summary_large_image','twitter:title':title,'twitter:description':desc,'twitter:image':image}))add('meta',{name,content})
  for(const [property,content] of Object.entries({'og:title':title,'og:description':desc,'og:type':id?'article':'website','og:url':url,'og:site_name':'Anchored','og:locale':locale,'og:image':image}))add('meta',{property,content})
+ if(route===''){
+ const alt=['앵커드의 금속 닻과 체인, ANCHORED 로고','Anchored metal anchor, chain and wordmark','アンカードの金属の錨とチェーン、ANCHOREDロゴ'][idx]
+ for(const [property,content] of Object.entries({'og:image:width':'1200','og:image:height':'630','og:image:type':'image/jpeg','og:image:alt':alt}))add('meta',{property,content})
+ add('meta',{name:'twitter:image:alt',content:alt})
+ }
  const org={'@type':'Organization','@id':root+'/#org',name:'Anchored',alternateName:['앵커드','アンカード'],url:root+'/',logo:root+'/mark.png',email:'contact@anchored.kr',sameAs:['https://www.instagram.com/anchored_kr/','https://www.youtube.com/@anchored_kr','https://x.com/anchored_kr']}
  const publisher={'@id':org['@id']},site={'@type':'WebSite','@id':root+'/#website',name:'Anchored',url:root+'/',publisher,inLanguage:langs}
  const item={'@type':id?'Article':route==='news/'||route==='work/'?'CollectionPage':'WebPage','@id':url+'#page',url,name:title,description:desc,inLanguage:lang,image,publisher,isPartOf:{'@id':site['@id']}}
@@ -132,6 +137,7 @@ try{
  return {html:'<!doctype html>'+doc.documentElement.outerHTML,assets:all('img[src],video[poster],source[src],script[src],link[rel=stylesheet],link[rel=icon]').map(e=>e.getAttribute('src')||e.getAttribute('poster')||e.getAttribute('href')),links:all('a[href^="/"]').map(a=>a.getAttribute('href'))}
  },{input,root,route,local,base,id,group,lang,idx,groups,meta:copy[route]?.[idx],langs,homeScript:route?'':read('news.js')})
  save(local.slice(1)+'index.html',result.html)
+ if(!route)assets.add('/anchored-share.jpg')
  for(const a of result.assets)assets.add(a.split('?')[0])
  for(const a of result.links)links.add(a.split(/[?#]/)[0])
  if(!group)urls.push(root+local)
