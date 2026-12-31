@@ -75,6 +75,7 @@ try{
  const image=route===''?root+'/anchored-share.jpg':abs(img?.getAttribute('src')||'/guild-06658.jpg')
  if(img&&route!==''){img.removeAttribute('loading');img.setAttribute('fetchpriority','high')}
  add('link',{rel:'canonical',href:url})
+ if(local==='/')add('meta',{name:'naver-site-verification',content:'c87e910763907c6cb3037002c8e9123a16b421b6'})
  if(local==='/')add('meta',{name:'google-site-verification',content:'m8WUlUZk5D--wv7EAb7Wbw3rhxxqQxKWF0g8g8_SGj8'})
  if(!one('link[rel=icon]'))add('link',{rel:'icon',href:'/mark.png'})
  for(const l of [...langs,'x-default'])add('link',{rel:'alternate',hreflang:l,href:root+(['en','ja'].includes(l)?'/'+l+'/':'/')+route})
