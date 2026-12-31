@@ -123,6 +123,12 @@ features['origins'][1].push("field/stage24.webp|2024년 제2회 밋업에서 발
 features['meet26'][0].push("field/stage26.webp|2026 한국 로블록스 개발자 밋업 · 백인우 대표 발표")
 features['school'][1].push("field/studio.webp|앵커드 스쿨에서 로블록스 스튜디오로 게임을 테스트하는 모습")
 features['anomaly-survival'].push(["왕관으로 알아보는 보스", "세 모델 가운데 왕관을 쓴 초록색 캐릭터에 주목해 보세요. 게임 안에서는 플레이어보다 훨씬 큰 적으로 등장합니다. 바닥에 붉은 경고 구역이 나타나면 공격이 닿을 범위를 확인하고 피할 수 있습니다.", "field/models.webp|게임용 보스 3종 · Blender 렌더링", "field/combat.webp|왕관을 쓴 보스와의 전투 · 실제 플레이 화면"])
+features['origins'][1].push('field/tables23.webp|2023년 첫 밋업에서 테이블에 둘러앉은 개발자들')
+features['meet24'][2].push('field/floor24.webp|두 번째 밋업에서 참가자들이 바라본 무대와 양쪽 스크린')
+features['meet25'][0].push('field/sign25.webp|행사장에 준비한 2025년 밋업 안내판')
+features['meet25'][0].push('field/hall25.webp|입구에서 바라본 2025년 밋업 발표 현장')
+features['meet26'][2].push('field/setup26.webp|참가자 입장 전 라인게임즈 카페에서 발표 화면을 준비하는 모습')
+features['school'][2].push('field/showcase26.webp|겨울 캠프 데모데이에서 참가 팀이 직접 만든 게임을 시연하는 모습')
 function articleBody(id,cover,title,refs){
  if(games[id])refs['Roblox에서 보기']='https://www.roblox.com/games/'+games[id]
  if(id==='fleet')refs['길드 소개']='/news.html?post=origins'

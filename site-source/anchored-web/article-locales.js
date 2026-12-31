@@ -11,7 +11,8 @@ const articleLocales = {
    [
     "Meeting in person in summer 2023",
     "Anchored was founded on May 18, 2022. On July 29, 2023, we held our first in-person Roblox developer meetup in Korea. Developers took the stage to present the projects they had been sharing online.",
-    "Inwoo Baek at the second developer meetup in 2024"
+    "Inwoo Baek at the second developer meetup in 2024",
+    "Developers gathered around tables at the first meetup in 2023"
    ],
    [
     "From 422 to 1,656 members",
@@ -29,7 +30,8 @@ const articleLocales = {
    [
     "2023年夏、オンラインの仲間と対面",
     "2022年5月18日にアンカードが設立されました。翌年7月29日、韓国で初の自社主催Roblox開発者交流会を開催。開発者たちが掲示板で紹介していた作品を自ら壇上で発表しました。",
-    "2024年の第2回交流会で登壇するペク・イヌ代表"
+    "2024年の第2回交流会で登壇するペク・イヌ代表",
+    "2023年の初回ミートアップでテーブルを囲む開発者たち"
    ],
    [
     "422人から1,656人へ",
@@ -726,7 +728,8 @@ const articleLocales = {
    ],
    [
     "A turn for the audience",
-    "Yeonwoo hosted a Roblox quiz, and finalists from the game development contest had a spot on the program. Participants could join in and get to know the teams’ projects."
+    "Yeonwoo hosted a Roblox quiz, and finalists from the game development contest had a spot on the program. Participants could join in and get to know the teams’ projects.",
+    "The stage and side screens as seen from the audience at the second meetup"
    ]
   ],
   [
@@ -747,7 +750,8 @@ const articleLocales = {
    ],
    [
     "参加者にも出番が",
-    "ヨヌが進行するRobloxクイズやゲーム制作大会の決勝進出チームの出番もありました。会場全体で参加する時間と各チームの作品を知る時間が一つのプログラムに収まりました。"
+    "ヨヌが進行するRobloxクイズやゲーム制作大会の決勝進出チームの出番もありました。会場全体で参加する時間と各チームの作品を知る時間が一つのプログラムに収まりました。",
+    "第2回ミートアップの客席から見たステージと左右のスクリーン"
    ]
   ]
  ],
@@ -760,7 +764,9 @@ const articleLocales = {
     "As the doors opened",
     "Small groups formed at the entrance. Even after taking their seats, people turned around to talk to the rows behind them. Before the wide auditorium shot, here are the quieter moments before the talks.",
     "Talking in the audience",
-    "Developers at the entrance"
+    "Developers at the entrance",
+    "Signs ready for the 2025 meetup",
+    "The 2025 meetup talks seen from the entrance"
    ],
    [
     "One speaker, then three people on stage",
@@ -777,7 +783,9 @@ const articleLocales = {
     "開場の時間",
     "入口から参加者が集まり始めました。席についても後ろを向いて話す姿が見えます。客席の全景に先立ち、発表を待つひとときの写真を選びました。",
     "客席で話す参加者",
-    "入口に集まる開発者"
+    "入口に集まる開発者",
+    "会場に用意された2025年ミートアップの案内板",
+    "入口から見た2025年ミートアップの発表風景"
    ],
    [
     "ステージ上の一人と三人",
@@ -805,7 +813,8 @@ const articleLocales = {
    ],
    [
     "The guild’s fourth meetup record",
-    "Our first gathering in 2023, talks on production and starting a business in 2024, and video from 2025 are now joined by photos from LINE Games Café. Explore the previous three meetups in the related stories below."
+    "Our first gathering in 2023, talks on production and starting a business in 2024, and video from 2025 are now joined by photos from LINE Games Café. Explore the previous three meetups in the related stories below.",
+    "Setting up the screen at LINE Games Café before attendees arrived"
    ]
   ],
   [
@@ -825,7 +834,8 @@ const articleLocales = {
    ],
    [
     "ギルド4回目の交流会記録",
-    "2023年の初開催、2024年の制作と起業を巡る発表、2025年の映像に続き、今回はLINE Gamesカフェの様子を収めました。下の関連記事で過去3回を年別にご覧いただけます。"
+    "2023年の初開催、2024年の制作と起業を巡る発表、2025年の映像に続き、今回はLINE Gamesカフェの様子を収めました。下の関連記事で過去3回を年別にご覧いただけます。",
+    "開場前のLINE Gamesカフェで発表用のスクリーンを準備する様子"
    ]
   ]
  ],
@@ -847,7 +857,8 @@ const articleLocales = {
    [
     "February 12: time to play",
     "On the final day, teams took turns demonstrating their games. LINE Games and Roblox Korea supported the program. Below you’ll find our Demo Day video on X and the original camp program.",
-    "A group photo on Demo Day"
+    "A group photo on Demo Day",
+    "A team demonstrating its game at Winter Camp Demo Day"
    ]
   ],
   [
@@ -867,7 +878,8 @@ const articleLocales = {
    [
     "2月12日、自分たちのゲームを起動",
     "最終日は各チームが順にゲームを実演しました。LINE GamesとRoblox Koreaが支援した合宿です。下に公式Xのデモデイ映像と募集時のプログラムを掲載しています。",
-    "デモデイの記念写真"
+    "デモデイの記念写真",
+    "冬季キャンプのデモデーで自作ゲームを実演する参加チーム"
    ]
   ]
  ],
