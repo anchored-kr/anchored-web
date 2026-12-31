@@ -95,6 +95,24 @@ try{
  graph.push({'@type':'BreadcrumbList',itemListElement:crumbs.map(([name,item],n)=>({'@type':'ListItem',position:n+1,name,item}))})
  }
  add('script',{type:'application/ld+json'}).textContent=JSON.stringify({'@context':'https://schema.org','@graph':graph}).replaceAll('<','\\u003c')
+ if(id==='speed-obby'){
+ const t=(...a)=>a[idx]
+ const sections=all('article section')
+ const chart=(title,rows,foot)=>{
+ const box=doc.createElement('div')
+ box.className='so42'
+ box.innerHTML='<strong>'+title+'</strong>'+rows.map(([name,val,num],i)=>`<div><span>${name}</span><i><b style="width:${Math.abs(num)}%;background:${num<0?'#3574ef':'#9861d4'}"></b></i><em>${val}</em></div>`).join('')+'<small>'+foot+'</small>'
+ return box
+ }
+ const style=doc.createElement('style')
+ style.textContent='.so42{background:#eff4fb;color:#132340;border-radius:20px;padding:clamp(16px,4vw,34px);margin:26px 0;line-height:1.55}.so42 strong{display:block;font-size:19px;margin:0 0 20px}.so42 div{display:grid;grid-template-columns:minmax(60px,20%) 1fr 78px;gap:8px;align-items:center;font:600 clamp(13px,2vw,15px)/1.6 system-ui;margin:12px 0}.so42 i,.so42 b{display:block;border-radius:8px;height:10px;background:#dce4f2}.so42 em{text-align:right;font-style:normal;font-variant-numeric:tabular-nums}.so42 small{display:block;margin:20px 0 0;color:#485a74;font-size:14px}'
+ doc.head.append(style)
+ sections[3].append(chart(t('광고 소재별 클릭률','Click-through rate by ad','広告別クリック率'),[['A','2.03%',-81.2],['B','2.20%',88]],t('A는 캐릭터 두 명, B는 한 명과 속도선을 강조했습니다. 차이는 0.17%p입니다.','A featured two characters. B used one character and speed lines. The gap was 0.17 percentage points.','Aは2人のキャラクター、Bは1人とスピード線。差は0.17ポイントでした。')))
+ const last=sections[5]
+ last.querySelector('p').textContent=last.querySelector('p').textContent.replace('4월 19일부터 5월 2일까지','4월 27일부터 5월 2일까지').replace('April 19','April 27').replace('4月19日','4月27日')
+ last.append(chart(t('4월 26일 패치 전후 이탈률 변화','Drop-off change after the April 26 patch','4月26日の調整前後の離脱率の変化'),[[10,-2.96],[15,1.8],[17,3.89],[19,-.74],[26,-1.42]].map(([n,v])=>['Stage '+n,(v>0?'+':'−')+Math.abs(v).toFixed(2)+' pp',25*v]),t('파란색은 이탈 감소, 보라색은 증가입니다. 5곳 중 3곳에서 이탈률이 낮아졌지만 17단계에서는 3.89%p 높아졌습니다.','Blue shows a decrease and purple an increase. Drop-off fell in three stages but rose 3.89 percentage points at stage 17.','青は離脱率の低下、紫は上昇です。3か所で低下しましたが、ステージ17では3.89ポイント上昇しました。')))
+ last.append(chart(t('28 → 29단계 이탈률','Drop-off from stage 28 to 29','ステージ28から29への離脱率'),[[t('변경 전','Before','変更前'),'52.83%',-52.83],[t('변경 후','After','変更後'),'56.67%',56.67]],t('판정 변경 후 3.84%p 상승 · 2026년 4월 27일~5월 2일 기준','Up 3.84 percentage points after the rule change · April 27–May 2, 2026','判定変更後に3.84ポイント上昇 · 2026年4月27日〜5月2日')))
+ }
  const recaps={meet26:'Da_Gq6mqOxI',meet25:'1rEJD2MqAs8',meet24:'7q1g67wwx7Y',meet23:'nJKsp5X2Hak'}
  const hub=route==='community/'
  if(hub||recaps[id]){
